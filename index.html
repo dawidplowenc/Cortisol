@@ -26,6 +26,9 @@
 </head>
 <body class="min-h-screen flex flex-col text-slate-900 dark:text-slate-100">
 
+    <!-- HOLOGRAFICZNA NIĆ DNA 3D W TLE -->
+    <canvas id="dna-bg-canvas" aria-hidden="true"></canvas>
+
     <!-- GÓRNY PASEK NAWIGACJI -->
     <header class="hud-topbar sticky top-0 z-30">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
@@ -39,7 +42,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="font-display text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-none">Cortisol</h1>
-                        <span class="hud-badge-cyan font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded">MED</span>
+                        <span class="hud-badge-cyan font-mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded">Maxx</span>
                     </div>
                     <p class="text-xs text-slate-500 dark:text-sky-200/60 hidden sm:block mt-0.5">Medyczna baza pytań i schematów</p>
                 </div>
@@ -91,7 +94,7 @@
     </header>
 
     <!-- GŁÓWNY KONTENER WIDOKÓW -->
-    <main id="app-container" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <main id="app-container" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <!-- Zawartość renderowana dynamicznie przez app.js -->
     </main>
 

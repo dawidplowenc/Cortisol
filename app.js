@@ -171,14 +171,184 @@ let ioEditor = {
 };
 
 // =========================================================================
-// 3. INICJALIZACJA I SYNCHRONIZACJA Z ./baza.json
+// 3. INICJALIZACJA, ANIMACJA DNA 3D I SYNCHRONIZACJA Z ./baza.json
 // =========================================================================
 async function initApp() {
     initTheme();
+    initDnaHelix();
     loadLocalData();
     setupGlobalListeners();
     render();
     await syncFromServerJson(false);
+}
+
+function initDnaHelix() {
+    const canvas = document.getElementById("dna-bg-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    let width = 0;
+    let height = 165;
+    let rotation = 0;
+    let shimmerPhase = 0;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = 165;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        const isDark = document.documentElement.classList.contains("dark");
+        const centerY = height * 0.52;
+        const radius = 40;
+        const stepX = 24;
+        const twist = 0.27;
+        const count = Math.ceil(width / stepX) + 6;
+
+        const points = [];
+
+        for (let i = -3; i < count; i++) {
+            const x = i * stepX;
+            const angleA = i * twist + rotation;
+            const angleB = angleA + Math.PI;
+
+            const zA = Math.cos(angleA);
+            const zB = Math.cos(angleB);
+
+            const perspA = 1 + zA * 0.16;
+            const perspB = 1 + zB * 0.16;
+
+            const sxA = x + zA * 4;
+            const syA = centerY + Math.sin(angleA) * radius * perspA;
+
+            const sxB = x + zB * 4;
+            const syB = centerY + Math.sin(angleB) * radius * perspB;
+
+            const wave1 = Math.max(0, Math.sin(i * 0.17 - shimmerPhase));
+            const wave2 = Math.max(0, Math.sin(i * 0.29 + shimmerPhase * 0.65 + 1.4));
+            const shimmer = Math.pow(wave1, 6) * 0.85 + Math.pow(wave2, 8) * 0.45;
+
+            points.push({ sxA, syA, zA, sxB, syB, zB, shimmer });
+        }
+
+        // 1. Szczebelki (pary zasad z subtelną przerwą wiązań wodorowych)
+        for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            const avgDepth = (Math.abs(p.zA) + Math.abs(p.zB)) * 0.5;
+            const baseAlpha = isDark ? (0.08 + avgDepth * 0.10 + p.shimmer * 0.30) : (0.10 + p.shimmer * 0.22);
+
+            const mx = (p.sxA + p.sxB) * 0.5;
+            const my = (p.syA + p.syB) * 0.5;
+            const gap = 0.06;
+
+            ctx.lineWidth = 0.9 + p.shimmer * 0.45;
+            ctx.strokeStyle = isDark
+                ? `rgba(56, 189, 248, ${baseAlpha.toFixed(3)})`
+                : `rgba(2, 132, 199, ${baseAlpha.toFixed(3)})`;
+
+            ctx.beginPath();
+            ctx.moveTo(p.sxA, p.syA);
+            ctx.lineTo(p.sxA + (mx - p.sxA) * (1 - gap), p.syA + (my - p.syA) * (1 - gap));
+            ctx.moveTo(p.sxB, p.syB);
+            ctx.lineTo(p.sxB + (mx - p.sxB) * (1 - gap), p.syB + (my - p.syB) * (1 - gap));
+            ctx.stroke();
+        }
+
+        // 2. Nici główne (osobno tylna i przednia warstwa dla pełnego efektu 3D)
+        function drawStrand(isStrandA, frontPass) {
+            for (let i = 0; i < points.length - 1; i++) {
+                const p1 = points[i];
+                const p2 = points[i + 1];
+
+                const x1 = isStrandA ? p1.sxA : p1.sxB;
+                const y1 = isStrandA ? p1.syA : p1.syB;
+                const z1 = isStrandA ? p1.zA : p1.zB;
+
+                const x2 = isStrandA ? p2.sxA : p2.sxB;
+                const y2 = isStrandA ? p2.syA : p2.syB;
+                const z2 = isStrandA ? p2.zA : p2.zB;
+
+                const avgZ = (z1 + z2) * 0.5;
+                if (frontPass ? avgZ < 0 : avgZ >= 0) continue;
+
+                const shim = Math.max(p1.shimmer, p2.shimmer);
+                const depthNorm = (avgZ + 1) * 0.5;
+
+                const alpha = isDark
+                    ? (0.14 + depthNorm * 0.34 + shim * 0.32)
+                    : (0.16 + depthNorm * 0.28 + shim * 0.22);
+
+                ctx.save();
+                ctx.lineWidth = 1.0 + depthNorm * 0.75 + shim * 0.4;
+                if (isDark && frontPass) {
+                    ctx.shadowBlur = 8 + shim * 8;
+                    ctx.shadowColor = "rgba(56, 189, 248, 0.55)";
+                }
+                ctx.strokeStyle = isDark
+                    ? (shim > 0.45 ? `rgba(186, 230, 253, ${alpha.toFixed(3)})` : `rgba(56, 189, 248, ${alpha.toFixed(3)})`)
+                    : `rgba(2, 132, 199, ${alpha.toFixed(3)})`;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        drawStrand(true, false);
+        drawStrand(false, false);
+        drawStrand(true, true);
+        drawStrand(false, true);
+
+        // 3. Węzły nukleotydów z subtelnym migotaniem
+        for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            const nodes = [
+                { x: p.sxA, y: p.syA, z: p.zA },
+                { x: p.sxB, y: p.syB, z: p.zB }
+            ];
+
+            for (const n of nodes) {
+                const depthNorm = (n.z + 1) * 0.5;
+                const r = 1.15 + depthNorm * 0.95 + p.shimmer * 0.9;
+                const alpha = isDark
+                    ? (0.20 + depthNorm * 0.42 + p.shimmer * 0.38)
+                    : (0.22 + depthNorm * 0.35 + p.shimmer * 0.25);
+
+                if (p.shimmer > 0.35) {
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, r + 3.2, 0, Math.PI * 2);
+                    ctx.fillStyle = isDark
+                        ? `rgba(125, 211, 252, ${(p.shimmer * 0.22).toFixed(3)})`
+                        : `rgba(2, 132, 199, ${(p.shimmer * 0.14).toFixed(3)})`;
+                    ctx.fill();
+                }
+
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+                ctx.fillStyle = isDark
+                    ? (p.shimmer > 0.4 ? `rgba(224, 242, 254, ${alpha.toFixed(3)})` : `rgba(56, 189, 248, ${alpha.toFixed(3)})`)
+                    : `rgba(3, 105, 161, ${alpha.toFixed(3)})`;
+                ctx.fill();
+            }
+        }
+
+        rotation += 0.002;
+        shimmerPhase += 0.010;
+        requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
 }
 
 function initTheme() {
@@ -383,6 +553,79 @@ function switchCreatorTab(tab) {
     });
 }
 
+function parseJsonStringClean(raw) {
+    let text = raw.trim();
+    if (text.startsWith("```")) {
+        text = text.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+    }
+    return JSON.parse(text);
+}
+
+function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const parsed = parseJsonStringClean(e.target.result);
+            const forcedSub = document.getElementById("override-subject").value.trim();
+            const forcedCh = document.getElementById("override-chapter").value.trim();
+            const stats = mergeIncomingDatabase(parsed, forcedSub, forcedCh);
+            closeCreatorHub();
+            render();
+            showToast(`Wczytano z pliku: +${stats.addedQuestions} pytań, +${stats.addedDiagrams} schematów`, "success");
+        } catch (err) {
+            showToast("Błąd składni JSON w wybranym pliku.", "error");
+        }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+}
+
+function processPastedJson() {
+    const raw = document.getElementById("json-paste-area").value.trim();
+    if (!raw) {
+        showToast("Wklej najpierw kod JSON z pytaniami.", "error");
+        return;
+    }
+    try {
+        const parsed = parseJsonStringClean(raw);
+        const forcedSub = document.getElementById("override-subject").value.trim();
+        const forcedCh = document.getElementById("override-chapter").value.trim();
+        const stats = mergeIncomingDatabase(parsed, forcedSub, forcedCh);
+        document.getElementById("json-paste-area").value = "";
+        closeCreatorHub();
+        render();
+        if (stats.addedQuestions === 0 && stats.addedDiagrams === 0 && stats.duplicateQuestions > 0) {
+            showToast(`Wszystkie pytania (${stats.duplicateQuestions}) były już w bazie.`, "info");
+        } else {
+            showToast(`Dodano +${stats.addedQuestions} pytań${stats.duplicateQuestions > 0 ? ` (pominięto duplikaty: ${stats.duplicateQuestions})` : ""}!`, "success");
+        }
+    } catch (err) {
+        showToast("Niepoprawny format JSON — sprawdź nawiasy i cudzysłowy.", "error");
+    }
+}
+
+function insertExampleJson() {
+    const example = [
+        {
+            subject: state.selectedSubject || "Kardiologia",
+            chapter: state.selectedChapter || "Zapis EKG",
+            question: "Uniesienie odcinka ST w odprowadzeniach II, III i aVF z towarzyszącym obniżeniem ST w odprowadzeniach I i aVL wskazuje na ostry zawał mięśnia sercowego ściany:",
+            options: [
+                "Przedniej (gałąź przednia zstępująca LCA)",
+                "Dolnej (najczęściej prawa tętnica wieńcowa RCA)",
+                "Bocznej wysokiej (gałąź okalająca LCx)",
+                "Przegrody międzykomorowej",
+                "Koniuszka serca bez zajęcia ściany dolnej"
+            ],
+            correct: 1,
+            explanation: "Odprowadzenia II, III i aVF oceniają ścianę dolną lewej komory, unaczynioną w ok. 85% populacji przez prawą tętnicę wieńcową (RCA)."
+        }
+    ];
+    document.getElementById("json-paste-area").value = JSON.stringify(example, null, 2);
+}
+
 async function handleSingleQuestionImageUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -583,7 +826,6 @@ function renderSubjectsView() {
 
     return `
         <div class="space-y-6">
-            <!-- Górny panel statystyk -->
             <div class="hud-panel hud-corners rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Przedmioty</h2>
@@ -763,11 +1005,10 @@ function renderChapterHubView() {
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- 1. Test A-E -->
                 <button onclick="startQuiz('all')" ${chQ.length === 0 ? "disabled" : ""} class="hud-btn-amber hud-hover text-left p-6 rounded-2xl flex flex-col justify-between gap-4 ${chQ.length === 0 ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}">
                     <div class="flex justify-between w-full items-center">
                         <span class="w-9 h-9 rounded-xl bg-slate-950/15 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                            <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
@@ -780,11 +1021,10 @@ function renderChapterHubView() {
                     </div>
                 </button>
 
-                <!-- 2. Powtórka błędnych -->
                 <button onclick="startQuiz('wrong')" ${wrongQ === 0 ? "disabled" : ""} class="hud-panel hud-hover text-left p-6 rounded-2xl ${wrongQ > 0 ? "!border-rose-500/60 cursor-pointer" : "opacity-50 cursor-not-allowed"} flex flex-col justify-between gap-4">
                     <div class="flex justify-between w-full items-center">
                         <span class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                             </svg>
                         </span>
@@ -796,7 +1036,6 @@ function renderChapterHubView() {
                     </div>
                 </button>
 
-                <!-- 3. Oflagowane -->
                 <button onclick="startQuiz('flagged')" ${flaggedQ === 0 ? "disabled" : ""} class="hud-panel hud-hover text-left p-6 rounded-2xl ${flaggedQ > 0 ? "!border-amber-500/60 cursor-pointer" : "opacity-50 cursor-not-allowed"} flex flex-col justify-between gap-4">
                     <div class="flex justify-between w-full items-center">
                         <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">★</span>
@@ -808,11 +1047,10 @@ function renderChapterHubView() {
                     </div>
                 </button>
 
-                <!-- 4. Image Occlusion -->
                 <button onclick="startIoSession()" ${chD.length === 0 ? "disabled" : ""} class="hud-panel hud-hover text-left p-6 rounded-2xl ${chD.length > 0 ? "!border-sky-400/60 cursor-pointer" : "opacity-50 cursor-not-allowed"} flex flex-col justify-between gap-4">
                     <div class="flex justify-between w-full items-center">
                         <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                         </span>
@@ -824,11 +1062,10 @@ function renderChapterHubView() {
                     </div>
                 </button>
 
-                <!-- 5. Przegląd bazy -->
                 <button onclick="startBrowse()" ${chQ.length === 0 ? "disabled" : ""} class="hud-panel hud-hover text-left p-6 rounded-2xl flex flex-col justify-between gap-4 md:col-span-2 ${chQ.length === 0 ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}">
                     <div class="flex justify-between w-full items-center">
                         <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
                             </svg>
                         </span>
@@ -864,6 +1101,55 @@ function startQuiz(mode) {
     state.sessionCorrect = 0;
     state.sessionWrongIds = [];
     state.quizFinished = false;
+    render();
+}
+
+function selectAnswer(idx) {
+    if (state.selectedOption !== null) return;
+    state.selectedOption = idx;
+    const q = state.quizPool[state.currentIndex];
+    const isCorrect = idx === q.correct;
+
+    if (!progress[q.id]) progress[q.id] = {};
+    if (isCorrect) {
+        state.sessionCorrect++;
+        progress[q.id].status = "mastered";
+    } else {
+        if (!state.sessionWrongIds.includes(q.id)) state.sessionWrongIds.push(q.id);
+        progress[q.id].status = "wrong";
+    }
+    saveProgress();
+    render();
+}
+
+function nextQuestion() {
+    if (state.currentIndex + 1 < state.quizPool.length) {
+        state.currentIndex++;
+        state.selectedOption = null;
+    } else {
+        state.quizFinished = true;
+    }
+    render();
+}
+
+function retrySessionMistakes() {
+    let pool = questions.filter(q => state.sessionWrongIds.includes(q.id));
+    if (pool.length === 0) return;
+    if (state.shuffleQuiz) pool = shuffleArray(pool);
+    state.quizPool = pool;
+    state.quizModeTitle = "Powtórka błędów z sesji";
+    state.currentIndex = 0;
+    state.selectedOption = null;
+    state.sessionCorrect = 0;
+    state.sessionWrongIds = [];
+    state.quizFinished = false;
+    render();
+}
+
+function toggleFlagQuestion(qId) {
+    if (!progress[qId]) progress[qId] = {};
+    progress[qId].flagged = !progress[qId].flagged;
+    saveProgress();
     render();
 }
 
@@ -1231,6 +1517,7 @@ function loadCompressedIoImage(dataUrl) {
 function setupIoDrawingEvents() {
     const stage = document.getElementById("io-editor-stage");
     const overlay = document.getElementById("io-rects-overlay");
+    if (!stage || !overlay) return;
 
     const getPos = (cx, cy) => {
         const r = stage.getBoundingClientRect();
@@ -1272,248 +1559,356 @@ function setupIoDrawingEvents() {
         const h = Math.abs(p.y - ioEditor.startY);
         if (w > 0.015 && h > 0.015) {
             ioEditor.rects.push({
-                x: Number(Math.min(ioEditor.startX, p.x).toFixed(4)),
-                y: Number(Math.min(ioEditor.startY, p.y).toFixed(4)),
-                w: Number(w.toFixed(4)),
-                h: Number(h.toFixed(4))
+                x: Math.min(ioEditor.startX, p.x),
+                y: Math.min(ioEditor.startY, p.y),
+                w,
+                h
             });
             renderIoEditorRects();
         }
     };
 
-    stage.addEventListener("mousedown", e => start(e.clientX, e.clientY));
-    window.addEventListener("mousemove", e => move(e.clientX, e.clientY));
-    window.addEventListener("mouseup", e => end(e.clientX, e.clientY));
+    stage.addEventListener("mousedown", (e) => { if (e.button === 0) start(e.clientX, e.clientY); });
+    window.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+    window.addEventListener("mouseup", (e) => end(e.clientX, e.clientY));
 
-    stage.addEventListener("touchstart", e => {
-        if (e.touches.length === 1) { e.preventDefault(); start(e.touches[0].clientX, e.touches[0].clientY); }
-    }, { passive: false });
-    stage.addEventListener("touchmove", e => {
-        if (ioEditor.isDrawing && e.touches.length === 1) { e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY); }
-    }, { passive: false });
-    stage.addEventListener("touchend", e => {
-        if (ioEditor.isDrawing && e.changedTouches.length > 0) end(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+    stage.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+            const t = e.touches[0];
+            start(t.clientX, t.clientY);
+        }
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+        if (ioEditor.isDrawing && e.touches.length === 1) {
+            const t = e.touches[0];
+            move(t.clientX, t.clientY);
+        }
+    }, { passive: true });
+    window.addEventListener("touchend", (e) => {
+        if (ioEditor.isDrawing && e.changedTouches.length === 1) {
+            const t = e.changedTouches[0];
+            end(t.clientX, t.clientY);
+        }
     });
 }
 
 function renderIoEditorRects() {
-    document.getElementById("io-rects-overlay").innerHTML = ioEditor.rects.map((r, i) => `
-        <div style="left:${r.x*100}%; top:${r.y*100}%; width:${r.w*100}%; height:${r.h*100}%;" class="absolute bg-amber-500/80 border border-white flex items-center justify-center text-slate-950 font-mono font-bold text-xs">${i + 1}</div>
+    const overlay = document.getElementById("io-rects-overlay");
+    const counter = document.getElementById("io-rect-counter");
+    if (counter) counter.textContent = `Zasłony: ${ioEditor.rects.length}`;
+    if (!overlay) return;
+
+    overlay.innerHTML = ioEditor.rects.map((r, idx) => `
+        <div style="left:${r.x * 100}%; top:${r.y * 100}%; width:${r.w * 100}%; height:${r.h * 100}%;"
+             class="absolute bg-amber-500/80 border-2 border-white flex items-center justify-center group">
+            <span class="font-mono text-xs font-bold text-slate-950">${idx + 1}</span>
+            <button type="button" onmousedown="event.stopPropagation()" onclick="deleteIoRect(${idx})"
+                    title="Usuń zasłonę"
+                    class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold hidden group-hover:flex items-center justify-center shadow">✕</button>
+        </div>
     `).join("");
-    document.getElementById("io-rect-counter").textContent = `Zasłony: ${ioEditor.rects.length}`;
 }
 
-function undoLastIoRect() { ioEditor.rects.pop(); renderIoEditorRects(); }
-function clearIoRects() { ioEditor.rects = []; renderIoEditorRects(); }
+function deleteIoRect(idx) {
+    ioEditor.rects.splice(idx, 1);
+    renderIoEditorRects();
+}
+
+function undoLastIoRect() {
+    if (ioEditor.rects.length === 0) return;
+    ioEditor.rects.pop();
+    renderIoEditorRects();
+}
+
+function clearIoRects() {
+    ioEditor.rects = [];
+    renderIoEditorRects();
+}
 
 function saveIoDiagram() {
     const subject = document.getElementById("io-subject").value.trim();
     const chapter = document.getElementById("io-chapter").value.trim();
     const title = document.getElementById("io-title").value.trim();
-    if (!subject || !chapter || !title || !ioEditor.imageData || ioEditor.rects.length === 0) {
-        showToast("Uzupełnij pola, wgraj obrazek i zaznacz przynajmniej 1 zasłonę!", "error");
+
+    if (!subject || !chapter || !title) {
+        showToast("Uzupełnij Przedmiot, Dział oraz Tytuł schematu!", "error");
         return;
     }
+    if (!ioEditor.imageData) {
+        showToast("Wklej lub wybierz obraz schematu!", "error");
+        return;
+    }
+    if (ioEditor.rects.length === 0) {
+        showToast("Zaznacz myszką przynajmniej jedną zasłonę na schemacie!", "error");
+        return;
+    }
+
     diagrams.push({
-        id: "io_" + Date.now(),
-        subject, chapter, title,
+        id: "io_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        subject,
+        chapter,
+        title,
         imageData: ioEditor.imageData,
         rects: [...ioEditor.rects]
     });
+
     saveDiagrams();
+
     ioEditor.imageData = null;
     ioEditor.rects = [];
-    document.getElementById("io-empty-dropzone").classList.remove("hidden");
+    document.getElementById("io-title").value = "";
+    document.getElementById("io-preview-img").src = "";
     document.getElementById("io-editor-stage").classList.add("hidden");
+    document.getElementById("io-empty-dropzone").classList.remove("hidden");
+    renderIoEditorRects();
+
     closeCreatorHub();
     render();
-    showToast(`Zapisano schemat „${title}”!`, "success");
+    showToast("Zapisano schemat Image Occlusion!", "success");
 }
 
 // =========================================================================
-// 10. GLOBALNE WKLEJANIE CTRL+V, SKRÓTY, IMPORT/EKSPORT
+// 10. EKSPORT BAZY, USTAWIENIA, SKRÓTY KLAWISZOWE I NARZĘDZIA
 // =========================================================================
-function setupGlobalListeners() {
-    document.addEventListener("paste", async (e) => {
-        const items = e.clipboardData?.items;
-        if (!items) return;
-        let imageFile = null;
-        for (const item of items) {
-            if (item.type.startsWith("image/")) { imageFile = item.getAsFile(); break; }
-        }
-        if (!imageFile) return;
-
-        if (!document.getElementById("quick-img-modal").classList.contains("hidden")) {
-            quickImgTempData = await compressImageFile(imageFile);
-            renderQuickImgPreview();
-            showToast("Wklejono obrazek ze schowka!", "success");
-            return;
-        }
-
-        if (!document.getElementById("creator-hub-modal").classList.contains("hidden")) {
-            if (state.activeCreatorTab === "io") {
-                loadCompressedIoImage(await compressImageFile(imageFile));
-                showToast("Wklejono obrazek do schematu!", "success");
-            } else if (state.activeCreatorTab === "single") {
-                singleQuestionImageData = await compressImageFile(imageFile);
-                updateSingleQuestionImagePreview();
-                showToast("Wklejono obrazek do pytania!", "success");
-            }
-        }
-    });
-
-    document.addEventListener("keydown", (e) => {
-        const tag = e.target.tagName.toLowerCase();
-        if (tag === "input" || tag === "textarea") return;
-        if (!document.getElementById("creator-hub-modal").classList.contains("hidden")) return;
-
-        if (state.view === "quiz" && !state.quizFinished) {
-            const key = e.key.toUpperCase();
-            if (state.selectedOption === null) {
-                const idx = LETTERS.indexOf(key) !== -1 ? LETTERS.indexOf(key) : ["1","2","3","4","5"].indexOf(key);
-                if (idx !== -1 && idx < state.quizPool[state.currentIndex].options.length) {
-                    e.preventDefault(); selectAnswer(idx);
-                }
-            } else if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault(); nextQuestion();
-            }
-        } else if (state.view === "io_study" && !state.ioFinished) {
-            if (!state.ioRevealed && (e.key === " " || e.key === "Enter")) { e.preventDefault(); state.ioRevealed = true; render(); }
-            else if (state.ioRevealed && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); gradeIoCard(true); }
-        }
-    });
-
-    setupIoDrawingEvents();
-}
-
-function selectAnswer(idx) {
-    if (state.selectedOption !== null) return;
-    const q = state.quizPool[state.currentIndex];
-    state.selectedOption = idx;
-    const prev = progress[q.id] || { flagged: false, attempts: 0 };
-    if (idx === q.correct) {
-        state.sessionCorrect++;
-        progress[q.id] = { ...prev, status: "mastered", attempts: prev.attempts + 1 };
-    } else {
-        state.sessionWrongIds.push(q.id);
-        progress[q.id] = { ...prev, status: "wrong", attempts: prev.attempts + 1 };
-    }
-    saveProgress();
-    render();
-}
-
-function nextQuestion() {
-    if (state.currentIndex + 1 < state.quizPool.length) { state.currentIndex++; state.selectedOption = null; }
-    else { state.quizFinished = true; }
-    render();
-}
-
-function retrySessionMistakes() {
-    const set = new Set(state.sessionWrongIds);
-    state.quizPool = shuffleArray(questions.filter(q => set.has(q.id)));
-    state.currentIndex = 0; state.selectedOption = null; state.sessionCorrect = 0; state.sessionWrongIds = []; state.quizFinished = false;
-    render();
-}
-
-function toggleFlagQuestion(qId) {
-    const prev = progress[qId] || { status: null, flagged: false, attempts: 0 };
-    progress[qId] = { ...prev, flagged: !prev.flagged };
-    saveProgress();
-    render();
-}
-
-function insertExampleJson() {
-    document.getElementById("json-paste-area").value = JSON.stringify([{
-        subject: "Patologia (Robbins)",
-        chapter: "Uszkodzenie i adaptacja komórki",
-        question: "Który typ martwicy jest charakterystyczny dla zawału mięśnia sercowego?",
-        options: ["Martwica rozpływna", "Martwica skrzepowa", "Martwica serowata", "Martwica tłuszczowa", "Martwica włóknikowata"],
-        correct: 1,
-        explanation: "Niedokrwienie narządów miąższowych (poza OUN) powoduje martwicę skrzepową."
-    }], null, 2);
-}
-
-function handleFileUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => { document.getElementById("json-paste-area").value = ev.target.result; };
-    reader.readAsText(file, "UTF-8");
-    e.target.value = "";
-}
-
-function processPastedJson() {
-    let raw = document.getElementById("json-paste-area").value.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
-    if (!raw) return showToast("Wklej kod JSON!", "error");
-    try {
-        const parsed = JSON.parse(raw);
-        const stats = mergeIncomingDatabase(parsed, document.getElementById("override-subject").value.trim(), document.getElementById("override-chapter").value.trim());
-        closeCreatorHub();
-        render();
-        showToast(`Dodano: ${stats.addedQuestions} pytań, ${stats.addedDiagrams} schematów`, "success");
-    } catch (e) {
-        showToast("Błędny format JSON! Sprawdź nawiasy.", "error");
-    }
-}
-
 function exportDatabase() {
-    const payload = { app: "Cortisol", exportedAt: new Date().toISOString(), questions, diagrams };
+    const payload = {
+        app: "Cortisol",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        questions,
+        diagrams
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+    a.href = url;
     a.download = "baza.json";
-    document.body.appendChild(a); a.click(); a.remove();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
     showToast("Pobrano plik baza.json!", "success");
 }
 
 function openSettingsModal() {
-    document.getElementById("settings-stats-text").textContent = `Pytania w bazie: ${questions.length} • Schematy Image Occlusion: ${diagrams.length}`;
-    const m = document.getElementById("settings-modal"); m.classList.remove("hidden"); m.classList.add("flex");
+    const statsEl = document.getElementById("settings-stats-text");
+    const masteredCount = questions.filter(q => progress[q.id]?.status === "mastered").length;
+    if (statsEl) {
+        statsEl.textContent = `W bazie: ${questions.length} pytań (${masteredCount} opanowanych) oraz ${diagrams.length} schematów IO.`;
+    }
+    const modal = document.getElementById("settings-modal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
 }
-function closeSettingsModal() { const m = document.getElementById("settings-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+
+function closeSettingsModal() {
+    const modal = document.getElementById("settings-modal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+}
 
 function confirmResetProgress() {
     closeSettingsModal();
-    openConfirmModal("Wyzerować postępy?", "Pytania zostają, statystyki są czyszczone.", () => { progress = {}; saveProgress(); render(); showToast("Wyczyszczono postępy.", "info"); });
+    openConfirmModal(
+        "Wyzerować postępy nauki?",
+        "Wszystkie oznaczenia odpowiedzi (opanowane, błędne) oraz gwiazdki zostaną usunięte. Twoje pytania i schematy pozostaną w bazie.",
+        () => {
+            progress = {};
+            saveProgress();
+            render();
+            showToast("Postępy zostały wyzerowane.", "info");
+        }
+    );
 }
+
 function confirmRestoreDefault() {
     closeSettingsModal();
-    openConfirmModal("Przywrócić zestaw startowy?", "Zastąpi lokalnie wgrane materiały domyślnym zestawem przykładowym.", () => {
-        questions = [...DEFAULT_QUESTIONS]; diagrams = createDemoDiagram(); progress = {};
-        saveQuestions(); saveDiagrams(); saveProgress(); navigateTo("subjects");
-        showToast("Przywrócono zestaw startowy.", "info");
+    openConfirmModal(
+        "Przywrócić zestaw startowy?",
+        "Przywróci domyślne pytania i przykładowy schemat (nie usuwa Twoich własnych pytań, jeśli mają inną treść).",
+        () => {
+            mergeIncomingDatabase({ questions: DEFAULT_QUESTIONS, diagrams: createDemoDiagram() });
+            render();
+            showToast("Przywrócono zestaw startowy.", "success");
+        }
+    );
+}
+
+let pendingConfirmCallback = null;
+
+function openConfirmModal(title, message, onConfirm) {
+    document.getElementById("confirm-title").textContent = title;
+    document.getElementById("confirm-message").textContent = message;
+    pendingConfirmCallback = onConfirm;
+    const modal = document.getElementById("confirm-modal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+}
+
+function closeConfirmModal() {
+    pendingConfirmCallback = null;
+    const modal = document.getElementById("confirm-modal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+}
+
+function setupGlobalListeners() {
+    setupIoDrawingEvents();
+
+    const confirmBtn = document.getElementById("confirm-action-btn");
+    if (confirmBtn) {
+        confirmBtn.addEventListener("click", () => {
+            const cb = pendingConfirmCallback;
+            closeConfirmModal();
+            if (typeof cb === "function") cb();
+        });
+    }
+
+    // Wklejanie obrazków ze schowka (Ctrl+V)
+    document.addEventListener("paste", async (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+
+        let imageFile = null;
+        for (const item of items) {
+            if (item.type.startsWith("image/")) {
+                imageFile = item.getAsFile();
+                break;
+            }
+        }
+        if (!imageFile) return;
+
+        const quickModal = document.getElementById("quick-img-modal");
+        const creatorModal = document.getElementById("creator-hub-modal");
+
+        if (quickModal && !quickModal.classList.contains("hidden")) {
+            e.preventDefault();
+            quickImgTempData = await compressImageFile(imageFile);
+            renderQuickImgPreview();
+            showToast("Wklejono obraz ze schowka!", "success");
+        } else if (creatorModal && !creatorModal.classList.contains("hidden")) {
+            if (state.activeCreatorTab === "io") {
+                e.preventDefault();
+                loadCompressedIoImage(await compressImageFile(imageFile));
+                showToast("Wklejono schemat ze schowka!", "success");
+            } else if (state.activeCreatorTab === "single") {
+                e.preventDefault();
+                singleQuestionImageData = await compressImageFile(imageFile);
+                updateSingleQuestionImagePreview();
+                showToast("Wklejono obraz do pytania!", "success");
+            }
+        }
+    });
+
+    // Skróty klawiszowe (Escape, Quiz 1-5/A-E, IO Spacja/Enter)
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeLightbox();
+            closeConfirmModal();
+            closeQuickImgModal();
+            closeCreatorHub();
+            closeSettingsModal();
+            return;
+        }
+
+        const tag = (e.target?.tagName || "").toUpperCase();
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        const anyModalOpen = ["creator-hub-modal", "quick-img-modal", "settings-modal", "confirm-modal", "lightbox-modal"]
+            .some(id => !document.getElementById(id)?.classList.contains("hidden"));
+        if (anyModalOpen) return;
+
+        if (state.view === "quiz" && !state.quizFinished) {
+            const q = state.quizPool[state.currentIndex];
+            if (!q) return;
+            if (state.selectedOption === null) {
+                const key = e.key.toUpperCase();
+                let idx = LETTERS.indexOf(key);
+                if (idx === -1 && ["1", "2", "3", "4", "5"].includes(e.key)) {
+                    idx = parseInt(e.key, 10) - 1;
+                }
+                if (idx >= 0 && idx < q.options.length) {
+                    e.preventDefault();
+                    selectAnswer(idx);
+                }
+            } else if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                nextQuestion();
+            }
+        } else if (state.view === "io_study" && !state.ioFinished) {
+            if (!state.ioRevealed && (e.key === " " || e.key === "Enter")) {
+                e.preventDefault();
+                state.ioRevealed = true;
+                render();
+            } else if (state.ioRevealed && e.key === "Enter") {
+                e.preventDefault();
+                gradeIoCard(true);
+            }
+        }
     });
 }
 
-function openConfirmModal(title, msg, cb) {
-    document.getElementById("confirm-title").textContent = title;
-    document.getElementById("confirm-message").textContent = msg;
-    document.getElementById("confirm-action-btn").onclick = () => { closeConfirmModal(); cb(); };
-    const m = document.getElementById("confirm-modal"); m.classList.remove("hidden"); m.classList.add("flex");
-}
-function closeConfirmModal() { const m = document.getElementById("confirm-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
-
 function updateDatalists() {
-    const subs = [...new Set([...questions.map(q => q.subject), ...diagrams.map(d => d.subject)])];
-    const chs = [...new Set([...questions.map(q => q.chapter), ...diagrams.map(d => d.chapter)])];
-    document.getElementById("subjects-datalist").innerHTML = subs.map(s => `<option value="${escapeHtml(s)}">`).join("");
-    document.getElementById("chapters-datalist").innerHTML = chs.map(c => `<option value="${escapeHtml(c)}">`).join("");
+    const subSet = new Set([...questions.map(q => q.subject), ...diagrams.map(d => d.subject)]);
+    const chSet = new Set([...questions.map(q => q.chapter), ...diagrams.map(d => d.chapter)]);
+
+    const subDl = document.getElementById("subjects-datalist");
+    const chDl = document.getElementById("chapters-datalist");
+    if (subDl) subDl.innerHTML = [...subSet].map(s => `<option value="${escapeHtml(s)}">`).join("");
+    if (chDl) chDl.innerHTML = [...chSet].map(c => `<option value="${escapeHtml(c)}">`).join("");
+}
+
+function showToast(message, type = "info") {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+    const el = document.createElement("div");
+    const colors = type === "success"
+        ? "bg-emerald-950/95 border-emerald-400/60 text-emerald-200"
+        : type === "error"
+        ? "bg-rose-950/95 border-rose-400/60 text-rose-200"
+        : "bg-slate-950/95 border-sky-400/60 text-sky-200";
+    el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium backdrop-blur-md transition-all duration-300 ${colors}`;
+    el.textContent = message;
+    container.appendChild(el);
+    setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 300);
+    }, 3200);
+}
+
+function escapeHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function normalizeText(str) {
+    return String(str ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function pluralize(n, one, few, many) {
+    if (n === 1) return one;
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+    return many;
 }
 
 function shuffleArray(arr) {
-    const c = [...arr];
-    for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
-    return c;
-}
-function normalizeText(s) { return String(s).toLowerCase().replace(/\s+/g, " ").trim(); }
-function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;"); }
-function pluralize(n, o, f, m) { if (n === 1) return o; const m10 = n % 10, m100 = n % 100; return (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) ? f : m; }
-function showToast(msg, type = "info") {
-    const t = document.createElement("div");
-    const colors = { success: "bg-emerald-600 text-white", error: "bg-rose-600 text-white", info: "bg-slate-900 text-sky-300 border border-sky-400/50 shadow-[0_0_20px_rgba(56,189,248,0.25)]" };
-    t.className = `px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold pointer-events-auto transition-opacity duration-300 ${colors[type]}`;
-    t.textContent = msg;
-    document.getElementById("toast-container").appendChild(t);
-    setTimeout(() => { t.style.opacity = "0"; setTimeout(() => t.remove(), 300); }, 3200);
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
 }
 
-window.addEventListener("DOMContentLoaded", initApp);
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+} else {
+    initApp();
+}
