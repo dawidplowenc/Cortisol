@@ -1,8 +1,23 @@
 {
   "app": "Cortisol",
   "version": 1,
-  "exportedAt": "2026-12-07T00:13:05.356Z",
+  "exportedAt": "2026-12-07T00:20:16.477Z",
   "questions": [
+    {
+      "id": "q_robbins_3",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Zapalenia ostre i przewlekłe",
+      "question": "Podczas ostrej reakcji zapalnej w naczyniach mikrokrążenia dochodzi do toczenia się (rolling) leukocytów po powierzchni komórek śródbłonka. Za ten etap rekrutacji leukocytów odpowiadają przede wszystkim:",
+      "options": [
+        "Integryny (LFA-1, Mac-1) wiążące się z cząsteczkami ICAM-1",
+        "Selektyny (E, P, L) oddziałujące ze sialilowanymi oligosacharydami (np. Sialyl-Lewis X)",
+        "Cząstka PECAM-1 (CD31) w połączeniach międzykomórkowych śródbłonka",
+        "Składnik dopełniacza C5a oraz leukotrien B4 (LTB4)",
+        "Białko ostrej fazy CRP aktywujące drogę klasyczną dopełniacza"
+      ],
+      "correct": 1,
+      "explanation": "Toczenie się (rolling) jest mediowane przez słabe, odwracalne wiązania między selektynami (selektyna P i E na śródbłonku, selektyna L na leukocytach) a ich glikoproteinowymi ligandami. Silna adhezja zależy od integryn (ICAM-1/VCAM-1), a diapedeza od PECAM-1 (CD31)."
+    },
     {
       "id": "q_1796602184375_ddap_0",
       "subject": "Patologia (Robbins)",
@@ -242,6 +257,246 @@
       ],
       "correct": 0,
       "explanation": "Kryteria rozpoznania cukrzycy obejmują m.in. glikemię na czczo ≥126 mg/dl, glikemię przygodną ≥200 mg/dl z klasycznymi objawami, 2. godz. OGTT ≥200 mg/dl lub HbA1C ≥6,5% (stan przedcukrzycowy: na czczo 100–125 mg/dl, 2. godz. OGTT 140–199 mg/dl, HbA1C 5,7–6,4%). Przewlekłe powikłania wiążą się m.in. z AGE/RAGE (m.in. TGF-β, VEGF, sieciowanie białek, wychwyt LDL i albumin), aktywacją PKC (DAG, Ca2+, VEGF, TGF-β) oraz szlakiem poliolu (reduktaza aldozowa zamienia glukozę w sorbitol zużywając NADPH, co ogranicza regenerację GSH przez reduktazę glutationową). W DKA brak insuliny aktywuje lipazę hormonozależną i ketogenezę, a w nerkach szkliste stwardnienie obejmuje zarówno tętniczki doprowadzające, jak i odprowadzające."
+    },
+    {
+      "id": "q_1796602804248_42dn_0",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "W prawidłowej fizjologii osi podwzgórzowo-przysadkowej większość czynników podwzgórzowych stymuluje uwalnianie hormonów tropowych przedniego płata przysadki, jednak dwa czynniki podwzgórzowe wywierają fizjologiczny wpływ hamujący. Która para prawidłowo zestawia te dwa czynniki hamujące z odpowiadającymi im hormonami przedniego płata przysadki oraz podaje właściwe pochodzenie embrionalne gruczołowej części przysadki?",
+      "imageData": null,
+      "options": [
+        "Somatostatyna (GIH) hamuje wydzielanie TSH, a dopamina (PIF) hamuje wydzielanie ACTH; przedni płat rozwija się z ektodermy nerwowej międzymózgowia",
+        "Tyreoliberyna (TRH) hamuje wydzielanie PRL, a kortykoliberyna (CRH) hamuje wydzielanie GH; przedni płat rozwija się z endodermy kieszonek skrzelowych",
+        "Somatostatyna (GIH) hamuje wydzielanie GH, a dopamina (PIF) hamuje wydzielanie PRL; przedni płat rozwija się z nabłonka rozwijającej się jamy ustnej",
+        "Dopamina (PIF) hamuje wydzielanie FSH i LH, a somatostatyna (GIH) hamuje wydzielanie PRL; przedni płat rozwija się z komórek grzebienia nerwowego",
+        "Gonadoliberyna (GnRH) hamuje wydzielanie TSH, a dopamina (PIF) hamuje wydzielanie GH; przedni płat rozwija się z mezodermy podstawy czaszki"
+      ],
+      "correct": 2,
+      "explanation": "Poprawna odpowiedź to C (indeks 2). Przedni płat przysadki (adenohypophysis) pochodzi embrionalnie z komórek nabłonkowych struktur rozwijającej się jamy ustnej (kieszonki Rathkego). Podwzgórze reguluje jego czynność głównie poprzez czynniki stymulujące (CRH -> ACTH, GHRH -> GH, GnRH -> FSH/LH, TRH -> TSH) oraz dwa główne czynniki hamujące: GIH (somatostatynę, hamującą GH) i PIF (dopaminę, hamującą prolaktynę – PRL)."
+    },
+    {
+      "id": "q_1796602804248_6f7s_1",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 43-letniego mężczyzny z postępującym powiększeniem rąk, stóp i żuchwy zdiagnozowano gruczolaka somatotropowego przysadki. Badanie molekularne usuniętego guza wykazało somatyczną mutację w genie GNAS. Jaki jest dokładny mechanizm patogenetyczny tej mutacji i w których innych podtypach gruczolaków przysadki jest ona konsekwentnie nieobecna?",
+      "imageData": null,
+      "options": [
+        "Utrata aktywności cyklazy adenylowej i spadek stężenia cAMP; mutacja nie występuje w gruczolakach kortykotropowych",
+        "Zniesienie wewnętrznej aktywności GTP-azy podjednostki Gsα prowadzące do stałego wytwarzania cAMP; mutacja jest nieobecna w gruczolakach tyreotropowych, laktotropowych i gonadotropowych",
+        "Konstytutywna aktywacja aktywności GTP-azy podjednostki Gsα nasilająca hydrolizę GTP do GDP; mutacja jest nieobecna w gruczolakach somatotropowych i kortykotropowych",
+        "Nadekspresja receptora dla somatostatyny prowadząca do nadmiernej akumulacji wewnątrzkomórkowego IP3 i Ca2+; mutacja nie występuje w gruczolakach laktotropowych",
+        "Epigenetyczne wyciszenie podjednostki βγ białka G z następową aktywacją kinazy MAP; mutacja występuje wyłącznie w rakach przysadki"
+      ],
+      "correct": 1,
+      "explanation": "Poprawna odpowiedź to B (indeks 1). Mutacje genu GNAS (obecne w ok. 40% gruczolaków somatotropowych i mniejszej części kortykotropowych) upośledzają wewnętrzną aktywność GTP-azy podjednostki Gsα. Uniemożliwia to hydrolizę GTP do GDP, powodując jej konstytutywną aktywację i nieprzerwaną syntezę cAMP przez cyklazę adenylową. Mutacje GNAS są nieobecne w gruczolakach tyreotropowych, laktotropowych i gonadotropowych, ponieważ ich podwzgórzowe hormony uwalniające nie działają przez szlak zależny od cAMP."
+    },
+    {
+      "id": "q_1796602804248_ypay_2",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Podczas konsylium neuroonkologicznego omawiano wyniki badań genetycznych guzów przedniego płata przysadki. Który zestaw zaburzeń molekularnych prawidłowo charakteryzuje predyspozycję dziedziczną do gruczolaków przysadki w odróżnieniu od zmian związanych z progresją złośliwą i niezwykle rzadkim rakiem przysadki?",
+      "imageData": null,
+      "options": [
+        "Predyspozycje dziedziczne wynikają głównie z mutacji RET i BRAF, natomiast raki przysadki cechują się rearanżacją PAX8:PPARG",
+        "Predyspozycje dziedziczne dotyczą wyłącznie genu GNAS, natomiast w gruczolakach agresywnych dominują mutacje genu VHL",
+        "Predyspozycje dziedziczne wiążą się z mutacjami SDHB i NF1, natomiast w rakach przysadki stwierdza się kodelecję 1p/19q",
+        "Predyspozycje dziedziczne (ok. 5% przypadków) obejmują geny MEN1, CDKN1B, PRKAR1A i AIP, natomiast agresywność i raki wiążą się z nadekspresją cykliny D1, mutacjami TP53, wyciszeniem RB oraz mutacjami aktywującymi RAS",
+        "Predyspozycje dziedziczne wynikają z mutacji PTEN i ATRX, natomiast przejście w raka przysadki wymaga utraty funkcji genu AIRE"
+      ],
+      "correct": 3,
+      "explanation": "Poprawna odpowiedź to D (indeks 3). Około 5% gruczolaków przysadki ma podłoże dziedziczne związane z mutacjami jednego z czterech genów regulujących transkrypcję i cykl komórkowy: MEN1, CDKN1B, PRKAR1A lub AIP (ich mutacje somatyczne w guzach sporadycznych są rzadkie). Natomiast agresywny przebieg wiąże się z zaburzeniami punktów kontrolnych cyklu (nadekspresja cykliny D1, mutacje TP53, epigenetyczne wyciszenie RB), a w rzadkich rakach przysadki obserwuje się mutacje aktywujące onkogen RAS."
+    },
+    {
+      "id": "q_1796602804248_p5em_3",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Podczas zabiegu neurochirurgicznego usunięto miękki guz siodła tureckiego o średnicy 1,8 cm, który makroskopowo nie posiadał torebki i naciekał zatokę jamistą oraz przyległą oponę twardą. W badaniu mikroskopowym stwierdzono monomorficzne płaty wielobocznych komórek o jednorodnie kwasochłonnej cytoplazmie oraz podwyższoną aktywność mitotyczną. Które stwierdzenie dotyczące diagnostyki histopatologicznej tej zmiany jest prawdziwe?",
+      "imageData": null,
+      "options": [
+        "O rozpoznaniu gruczolaka (w odróżnieniu od prawidłowego miąższu) rozstrzygają monomorfizm komórkowy oraz brak wyraźnej siateczki retikulinowej",
+        "Naciekanie zatoki jamistej i opony twardej oraz brak torebki jednoznacznie kwalifikują ten nowotwór jako raka przysadki",
+        "Kwasochłonne zabarwienie cytoplazmy w barwieniu H&E pozwala wiarygodnie rozpoznać czynny gruczolak somatotropowy bez konieczności wykonywania odczynów immunohistochemicznych",
+        "Obecność podwyższonej aktywności mitotycznej i mutacji TP53 obliguje do rozpoznania „gruczolaka atypowego” zgodnie z aktualną klasyfikacją WHO",
+        "Obecność polimorfizmu jądrowego w guzach przysadki wyklucza rozpoznanie łagodnego gruczolaka"
+      ],
+      "correct": 0,
+      "explanation": "Poprawna odpowiedź to A (indeks 0). Dwa kluczowe kryteria histologiczne odróżniające gruczolaka od prawidłowego lub hiperplastycznego miąższu przedniego płata to monomorfizm komórkowy oraz brak (zatarcie) delikatnej siateczki retikulinowej. Nawet 30% gruczolaków nie ma torebki i nacieka kość, oponę czy zatokę jamistą (nie oznacza to złośliwości – raka przysadki rozpoznaje się dopiero przy przerzutach). Stanu czynnościowego nie da się przewidzieć z barwienia H&E, a z terminu „gruczolak atypowy” WHO zrezygnowało w 2017 r."
+    },
+    {
+      "id": "q_1796602804248_3liw_4",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "61-letni mężczyzna zgłosił się do okulisty z powodu postępującego zawężenia pola widzenia od strony skroniowej obu oczu (niedowidzenie połowicze dwuskroniowe) oraz przewlekłego osłabienia i spadku libido. W badaniu MRI uwidoczniono guz siodła tureckiego o średnicy 2,6 cm uciskający skrzyżowanie wzrokowe. Badania krwi wykazały obniżone stężenia TSH, wolnego T4, kortyzolu, testosteronu oraz gonadotropin, natomiast w usuniętym guzie odczyn immunohistochemiczny na podjednostki FSH i LH był dodatni. Jaki jest najczęstszy podtyp takiego guza?",
+      "imageData": null,
+      "options": [
+        "Czynny gruczolak tyreotropowy powodujący wtórną niedoczynność tarczycy",
+        "Mikrogruczolak kortykotropowy w przebiegu utajonej choroby Cushinga",
+        "Czynny gruczolak mammosomatotropowy z towarzyszącą hiperprolaktynemią",
+        "Gruczolak z komórek kwasochłonnych tylnego płata przysadki",
+        "Niemy gruczolak gonadotropowy (typu „null cell” / onkocytarny) ujawniający się jako makrogruczolak z efektem masy i niedoczynnością przysadki"
+      ],
+      "correct": 4,
+      "explanation": "Poprawna odpowiedź to E (indeks 4). Gruczolaki nieme (nieczynne klinicznie, ale wykazujące produkcję hormonu wyłącznie w badaniu immunohistochemicznym tkanki) zwracają uwagę późno, osiągając rozmiary makrogruczolaków (>1 cm). Uciskają skrzyżowanie wzrokowe (ubytki skroniowe pola widzenia) i niszczą sąsiedni miąższ, wywołując niedoczynność przysadki. Cechy te są szczególnie charakterystyczne dla niemych gruczolaków gonadotropowych (wytwarzających FSH/LH)."
+    },
+    {
+      "id": "q_1796602804248_fiz8_5",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "25-letnia kobieta zgłasza się z powodu wtórnego braku miesiączki i mlekotoku; w MRI wykryto u niej guz przysadki o średnicy 6 mm. W tym samym czasie 59-letni mężczyzna z powodu bólów głowy i zaburzeń widzenia ma wykonane MRI, które ujawnia guz przysadki o średnicy 3,1 cm. W obu przypadkach badanie histopatologiczne potwierdza gruczolaka laktotropowego (prolaktynoma). Co najlepiej tłumaczy tak dużą różnicę w wielkości tych guzów w chwili rozpoznania?",
+      "imageData": null,
+      "options": [
+        "Prolaktynoma u mężczyzn wywodzi się z komórek skąpoziarnistych o znacznie szybszym tempie podziałów mitotycznych",
+        "U kobiet przed menopauzą hiperprolaktynemia szybko wywołuje wyraźne zaburzenia miesiączkowania umożliwiające wczesne wykrycie mikrogruczolaka, natomiast u mężczyzn i starszych kobiet objawy hormonalne są słabiej wyrażone",
+        "Mikrogruczolaki laktotropowe u mężczyzn nie posiadają zdolności wydzielania biologicznie aktywnej prolaktyny dopóki nie przekroczą 2 cm średnicy",
+        "U kobiet w wieku rozrodczym fizjologicznie wyższe stężenie dopaminy hamuje wzrost objętościowy guza w siodle tureckim",
+        "Prolaktynoma u mężczyzn jest niemal zawsze guzem mieszanym z komponentem tyreotropowym, co maskuje objawy hiperprolaktynemii"
+      ],
+      "correct": 1,
+      "explanation": "Poprawna odpowiedź to B (indeks 1). Gruczolaki laktotropowe (najczęstszy typ czynnych hormonalnie gruczolaków przysadki – ok. 30%) wydzielają prolaktynę bardzo wydajnie, przez co nawet mikrogruczolaki (<1 cm) wywołują objawy ogólnoustrojowe. U kobiet w wieku reprodukcyjnym brak miesiączki i mlekotok wcześnie skłaniają do diagnostyki, podczas gdy u mężczyzn (utrata libido, bezpłodność) i kobiet po menopauzie objawy endokrynne są dyskretne, więc guz rośnie długo i ujawnia się dopiero efektem masy."
+    },
+    {
+      "id": "q_1796602804248_yb5e_6",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 48-letniej kobiety z guzem okolicy nadsiodłowej o średnicy 2,3 cm stwierdzono w surowicy stężenie prolaktyny wynoszące 110 µg/l (norma < 20 µg/l). Klinicysta wstrzymał się z ostatecznym rozpoznaniem prolaktynoma przed uzyskaniem wyniku badania histopatologicznego. Jaki mechanizm odpowiada za umiarkowaną hiperprolaktynemię (< 200 µg/l) towarzyszącą guzom nadsiodłowym niewywodzącym się z komórek laktotropowych?",
+      "imageData": null,
+      "options": [
+        "Parakrynne pobudzanie prawidłowych komórek laktotropowych przez TRH wydzielany ektopowo przez komórki guza nadsiodłowego",
+        "Zwiększona wrażliwość receptorów estrogenowych w przysadce wywołana przewlekłym uciskiem zatoki jamistej",
+        "Ucisk na lejek przysadki (stalk effect) zaburzający transport podwzgórzowej dopaminy (PIF), co znosi jej toniczny wpływ hamujący na prawidłowe komórki laktotropowe",
+        "Upośledzenie klirensu wątrobowego prolaktyny wtórne do zastoju w krążeniu wrotnym przysadki",
+        "Kompensacyjna hiperplazja komórek mammosomatotropowych w odpowiedzi na niedobór hormonu wzrostu"
+      ],
+      "correct": 2,
+      "explanation": "Poprawna odpowiedź to C (indeks 2). Każdy rozrost w okolicy nadsiodłowej może uciskać szypułę (lejek) przysadki (tzw. stalk effect), przerywając dopływ hamującej dopaminy (PIF) z podwzgórza do prawidłowych komórek laktotropowych przedniego płata. Skutkuje to umiarkowanym wzrostem stężenia prolaktyny (< 200 µg/l), który należy różnicować z prawdziwym prolaktynoma (oraz z ciążą, estrogenami, niewydolnością nerek, niedoczynnością tarczycy i lekami blokującymi dopaminę, np. rezerpiną)."
+    },
+    {
+      "id": "q_1796602804248_ozqp_7",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Porównując obraz kliniczny i patogenezę gruczolaka somatotropowego rozwijającego się u 12-letniego chłopca oraz u 46-letniej kobiety, które stwierdzenie prawidłowo opisuje mechanizm działania nadmiaru hormonu wzrostu (GH) oraz wynikające z niego różnice fenotypowe?",
+      "imageData": null,
+      "options": [
+        "GH działa wyłącznie bezpośrednio na chrząstki nasadowe bez udziału mediatorów wątrobowych, wywołując u dziecka izolowaną akromegalię",
+        "U dorosłych po zamknięciu nasad nadmiar GH powoduje proporcjonalne wydłużenie kości długich kończyn bez pogrubienia tkanek miękkich",
+        "Zarówno u dzieci, jak i u dorosłych najczęstszym defektem molekularnym w tym guzie jest mutacja inaktywująca genu MEN1 w ponad 80% przypadków",
+        "Przewlekły nadmiar GH stymuluje wątrobową produkcję IGF1; przed zamknięciem nasad kości długich rozwija się gigantyzm (z nieproporcjonalnie długimi kończynami i zwykle cechami akromegalii), a po zamknięciu nasad – akromegalia (m.in. prognatyzm i kiełbaskowate palce)",
+        "Gruczolaki somatotropowe nigdy nie wykazują współekspresji prolaktyny w badaniu immunohistochemicznym"
+      ],
+      "correct": 3,
+      "explanation": "Poprawna odpowiedź to D (indeks 3). Nadmiar GH (drugiego co do częstości czynnego gruczolaka przysadki; w IHC często z domieszką PRL) pobudza wątrobę do wydzielania insulinopodobnego czynnika wzrostu 1 (IGF1). Przed zamknięciem nasad kości długich powoduje to gigantyzm (uogólniony wzrost z nieproporcjonalnie długimi kończynami, zwykle z towarzyszącą akromegalią), a po ich zamknięciu – akromegalię (przerost tkanek miękkich, skóry, narządów wewnętrznych oraz kości twarzy, rąk i stóp: prognatyzm, rozsunięcie zębów, szerokie kiełbaskowate palce)."
+    },
+    {
+      "id": "q_1796602804248_pmv9_8",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 51-letniego pacjenta z podejrzeniem akromegalii stwierdzono powiększenie języka, poszerzenie dolnej części twarzy oraz świeżo rozpoznaną cukrzycę. Który test laboratoryjny cechuje się najwyższą czułością w potwierdzeniu rozpoznania oraz jakie powikłanie narządowe i onkologiczne wiąże się z przewlekłym nadmiarem GH/IGF1?",
+      "imageData": null,
+      "options": [
+        "Brak zahamowania wydzielania GH w teście doustnego obciążenia glukozą (OGTT); powikłania obejmują zastoinową niewydolność serca, nadciśnienie, zapalenie stawów oraz zwiększone ryzyko raków przewodu pokarmowego",
+        "Nadmierny spadek stężenia GH po podaniu glukozy; powikłania obejmują przede wszystkim niedoczynność nadnerczy i osteomalację",
+        "Brak wzrostu stężenia kortyzolu w teście stymulacji CRH; powikłania obejmują zwiększone ryzyko raka rdzeniastego tarczycy",
+        "Podwyższone stężenie kalcytoniny na czczo; powikłania obejmują wyłącznie wapnicę nerek i kamicę żółciową",
+        "Zahamowanie wydzielania IGF1 po podaniu octreotydu; głównym powikłaniem jest hipotonia ortostatyczna i hipoglikemia na czczo"
+      ],
+      "correct": 0,
+      "explanation": "Poprawna odpowiedź to A (indeks 0). Najważniejszym zaburzeniem metabolicznym w akromegalii jest cukrzyca wynikająca z indukowanej przez GH obwodowej insulinooporności, a jednym z najbardziej czułych testów diagnostycznych jest brak zahamowania wydzielania GH w teście doustnego obciążenia glukozą (OGTT). Do kluczowych powikłań należą: dysfunkcja gonad, osłabienie mięśni, nadciśnienie tętnicze, zapalenie stawów, zastoinowa niewydolność serca oraz zwiększone ryzyko raków przewodu pokarmowego."
+    },
+    {
+      "id": "q_1796602804248_4wky_9",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "34-letnia kobieta zgłasza się z powodu otyłości centralnej, zaokrąglenia twarzy, purpurowych rozstępów na brzuchu oraz uogólnionego ściemnienia skóry (hiperpigmentacji). W badaniu MRI przysadki stwierdzono mikrogruczolaka o średnicy 4 mm, który po usunięciu wybarwił się silnie dodatnio w reakcji PAS. Jaka jest prawidłowa nazwa tego zespołu klinicznego oraz co odpowiada za dodatni odczyn PAS i hiperpigmentację skóry?",
+      "imageData": null,
+      "options": [
+        "Zespół Nelsona; odczyn PAS wynika z obecności amyloidu, a hiperpigmentacja z nadmiaru aldosteronu",
+        "Pierwotny zespół Cushinga; odczyn PAS wynika z obecności glikogenu, a hiperpigmentacja z bezpośredniego działania kortyzolu na melanocyty",
+        "Choroba Cushinga; odczyn PAS wynika ze złogów hemosyderyny, a hiperpigmentacja z niedoboru dopaminy",
+        "Zespół Sheehana; odczyn PAS wynika z martwicy rozpływnej, a hiperpigmentacja z wtórnego wzrostu TSH",
+        "Choroba Cushinga; odczyn PAS wynika z nagromadzenia glikozylowanego białka ACTH, a hiperpigmentacja z jednoczesnego wzrostu syntezy MSH ze wspólnego prekursora POMC"
+      ],
+      "correct": 4,
+      "explanation": "Poprawna odpowiedź to E (indeks 4). Hiperkortyzolemię spowodowaną nadprodukcją ACTH przez gruczolaka przysadki (zwykle mikrogruczolaka) określa się mianem choroby Cushinga. Komórki gruczolaka kortykotropowego barwią się dodatnio w reakcji PAS wskutek obecności glikozylowanego białka ACTH, a przebarwienia skóry wynikają z równoczesnego wzrostu syntezy hormonu stymulującego melanocyty (MSH) powstającego z tego samego prekursora – proopiomelanokortyny (POMC)."
+    },
+    {
+      "id": "q_1796602804248_sid9_10",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 41-letniego pacjenta, któremu 3 lata wcześniej usunięto obustronnie nadnercza z powodu opornej na inne leczenie choroby Cushinga, rozwinęły się silne bóle głowy, ubytki w polu widzenia oraz głęboka, brązowa pigmentacja skóry i błon śluzowych. Badania laboratoryjne nie wykazują cech hiperkortyzolemii. Jaki jest mechanizm rozwoju tego powikłania?",
+      "imageData": null,
+      "options": [
+        "Wznowa ektopowego raka drobnokomórkowego płuca wydzielającego CRH",
+        "Zniesienie hamującego sprzężenia zwrotnego kortykosteroidów nadnerczowych na istniejący wcześniej mikrogruczolak kortykotropowy, prowadzące do jego agresywnego wzrostu i objawów efektu masy (zespół Nelsona)",
+        "Autoimmunologiczne zniszczenie tylnego płata przysadki po usunięciu rdzenia nadnerczy",
+        "Transformacja złośliwa gruczolaka gonadotropowego w raka przysadki pod wpływem suplementacji hydrokortyzonem",
+        "Krwotok do siodła tureckiego spowodowany nagłym spadkiem ciśnienia tętniczego po obustronnej adrenalektomii"
+      ],
+      "correct": 1,
+      "explanation": "Poprawna odpowiedź to B (indeks 1). Zespół Nelsona polega na rozwoju dużych, klinicznie agresywnych gruczolaków kortykotropowych po obustronnej adrenalektomii wykonanej z powodu zespołu Cushinga. Usunięcie nadnerczy znosi hamujący wpływ kortykosteroidów na istniejący wcześniej mikrogruczolak przysadki; ze względu na brak nadnerczy nie występuje hiperkortyzolemia, natomiast dominują objawy efektu masy guza oraz silna hiperpigmentacja (ACTH/MSH)."
+    },
+    {
+      "id": "q_1796602804248_qyr4_11",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "47-letnia kobieta zgłasza się z powodu kołatania serca, utraty masy ciała, nietolerancji ciepła i drżenia rąk. W badaniach laboratoryjnych stwierdzono podwyższone stężenie wolnego T4 i T3 przy jednocześnie podwyższonym (niezahamowanym) stężeniu TSH, bez obecności wytrzeszczu i obrzęku przedgoleniowego. W MRI uwidoczniono guz przysadki o średnicy 1,4 cm. Które stwierdzenie dotyczące tej jednostki chorobowej jest prawdziwe?",
+      "imageData": null,
+      "options": [
+        "Jest to najczęstszy typ czynnego hormonalnie gruczolaka przysadki, stanowiący około 30% wszystkich przypadków",
+        "W patogenezie tego guza kluczową rolę odgrywają aktywujące mutacje genu GNAS stwierdzane u ponad 40% chorych",
+        "Gruczolak tyreotropowy jest rzadką przyczyną nadczynności tarczycy, a w jego komórkach nie występują mutacje genu GNAS",
+        "Guz ten zawsze współwydziela kortykotropinę (ACTH), prowadząc do jednoczesnej choroby Cushinga",
+        "W badaniu histologicznym charakterystyczna jest obecność ciał piaszczakowatych oraz jader typu matowego szkła"
+      ],
+      "correct": 2,
+      "explanation": "Poprawna odpowiedź to C (indeks 2). Gruczolaki tyreotropowe wywodzą się z komórek tyreotropowych, wydzielają TSH i stanowią rzadką przyczynę nadczynności tarczycy (wtórnej/centralnej). W przeciwieństwie do gruczolaków somatotropowych i części kortykotropowych, mutacje genu GNAS są w nich nieobecne, ponieważ podwzgórzowy TRH nie działa przez szlak zależny od cAMP."
+    },
+    {
+      "id": "q_1796602804248_fy5u_12",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "39-letni mężczyzna został przyjęty do szpitala z powodu objawów niedoczynności kory nadnerczy, niedoczynności tarczycy i hipogonadyzmu hipogonadotropowego, którym towarzyszą nasilony wielomocz oraz wzmożone pragnienie z niską osmolalnością moczu (moczówka prosta). Jaki stopień zniszczenia przedniego płata jest konieczny do ujawnienia się klinicznej niedoczynności oraz jaka jest najbardziej prawdopodobna lokalizacja procesu chorobowego?",
+      "imageData": null,
+      "options": [
+        "Utrata co najmniej 25% miąższu przedniego płata; pierwotny mikrogruczolak wewnątrzsiodłowy",
+        "Utrata co najmniej 50% miąższu przedniego płata; krwotok ograniczony wyłącznie do tylnego płata przysadki",
+        "Utrata co najmniej 75% miąższu przedniego płata; izolowana martwica poporodowa przedniego płata",
+        "Utrata co najmniej 75% miąższu przedniego płata; proces patologiczny zlokalizowany w podwzgórzu",
+        "Utrata 100% miąższu przedniego płata; niedokrwistość sierpowatokrwinkowa z zawałem siodła tureckiego"
+      ],
+      "correct": 3,
+      "explanation": "Poprawna odpowiedź to D (indeks 3). Klinicznie jawna niedoczynność przedniego płata przysadki rozwija się dopiero po utracie lub braku co najmniej 75% jego miąższu. Współistnienie niedoczynności przedniego płata z dysfunkcją tylnego płata (moczówką prostą wynikającą z niedoboru wazopresyny) niemal zawsze wskazuje na przyczynę podwzgórzową (np. guz podwzgórza)."
+    },
+    {
+      "id": "q_1796602804248_x107_13",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "31-letnia kobieta po porodzie powikłanym masywnym krwotokiem macicznym i wstrząsem hipowolemicznym nie podjęła laktacji, nie powróciło u niej miesiączkowanie, a w ciągu kolejnych miesięcy rozwinęły się zmęczenie, nietolerancja zimna i utrata owłosienia łonowego. Nie obserwowano u niej objawów moczówki prostej. Co najlepiej wyjaśnia wybiórcze niedokrwienie przedniego płata przysadki przy zaoszczędzeniu płata tylnego w tym zespole?",
+      "imageData": null,
+      "options": [
+        "W ciąży przedni płat powiększa się wskutek rozrostu komórek prolaktynowych bez proporcjonalnego wzrostu dopływu krwi z niskociśnieniowego układu żył wrotnych, podczas gdy tylny płat jest zaopatrywany bezpośrednio przez gałęzie tętnicze",
+        "Komórki laktotropowe w ciąży wykazują podwyższoną ekspresję czynnika tkankowego wywołującego wybiórczą zakrzepicę zatoki jamistej, natomiast tylny płat jest chroniony przez barierę krew–mózg",
+        "Tylny płat przysadki posiada dwukrotnie wyższą rezerwę glikogenu niż przedni płat, co chroni go przed martwicą w czasie hipowolemii",
+        "W okresie okołoporodowym dochodzi do fizjologicznego skurczu tętnicy szyjnej wewnętrznej zaopatrującej wyłącznie przedni płat, podczas gdy tylny płat otrzymuje krew z tętnic kręgowych",
+        "Hormony łożyskowe bezpośrednio uszkadzają śródbłonek naczyń przedniego płata, nie przenikając do unaczynienia tylnego płata"
+      ],
+      "correct": 0,
+      "explanation": "Poprawna odpowiedź to A (indeks 0). Zespół Sheehana (poporodowa martwica przedniego płata przysadki) to najczęstsza klinicznie istotna postać martwicy przysadki. W ciąży przedni płat znacznie się powiększa (hiperplazja i hipertrofia komórek prolaktynowych), czemu nie towarzyszy adekwatny wzrost ukrwienia z niskociśnieniowego układu żył wrotnych – stąd wybitna wrażliwość na wstrząs krwotoczny. Tylny płat otrzymuje krew bezpośrednio z gałęzi tętniczych i dlatego rzadko ulega martwicy."
+    },
+    {
+      "id": "q_1796602804248_1bvk_14",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Poza poporodowym wstrząsem krwotocznym (zespołem Sheehana) oraz uciskiem przez nieczynne hormonalnie makrogruczolaki, do ostrej lub przewlekłej nabytej niedoczynności przedniego płata przysadki może prowadzić szereg innych stanów patologicznych. Który zestaw stanów obejmuje dobrze udokumentowane przyczyny martwicy niedokrwiennej lub destrukcji przedniego płata przysadki?",
+      "imageData": null,
+      "options": [
+        "Choroba Gravesa-Basedowa, hiperaldosteronizm pierwotny oraz wole koloidowe",
+        "Gruczolak toksyczny tarczycy, zespół Plummera oraz łagodny rozrost stercza",
+        "Niedoczynność przytarczyc, zespół Zollingera-Ellisona oraz polipowatość rodzinna",
+        "Nadczynność tarczycy indukowana jodem, guz chromochłonny oraz choroba Hashimoto",
+        "Rozsiane wykrzepianie wewnątrznaczyniowe (DIC), niedokrwistość sierpowatokrwinkowa, podwyższone ciśnienie wewnątrzczaszkowe, sarkoidoza, gruźlica oraz przerzuty nowotworowe"
+      ],
+      "correct": 4,
+      "explanation": "Poprawna odpowiedź to E (indeks 4). Oprócz zespołu Sheehana martwicę niedokrwienną przysadki mogą wywołać: rozsiane wykrzepianie wewnątrznaczyniowe (DIC), niedokrwistość sierpowatokrwinkowa, podwyższone ciśnienie wewnątrzczaszkowe, urazy i wstrząs. Ponadto niedoczynność przysadki może wynikać z przyczyn jatrogennych (chirurgia, radioterapia), procesów zapalnych (sarkoidoza, gruźlica) oraz przerzutów nowotworowych."
     }
   ],
   "diagrams": []
