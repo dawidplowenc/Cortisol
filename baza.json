@@ -1,0 +1,248 @@
+{
+  "app": "Cortisol",
+  "version": 1,
+  "exportedAt": "2026-12-07T00:13:05.356Z",
+  "questions": [
+    {
+      "id": "q_1796602184375_ddap_0",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 38-letniego mężczyzny z guzem przedniego płata przysadki badanie genetyczne wykazało somatyczną mutację punktową w genie GNAS upośledzającą wewnętrzną aktywność GTP-azy podjednostki Gsα. Które z poniższych stwierdzeń najlepiej opisuje konsekwencje molekularne oraz wzorzec występowania tego zaburzenia w nowotworach przysadki?",
+      "imageData": null,
+      "options": [
+        "Prowadzi do stałej aktywacji Gsα z nadprodukcją cAMP i występuje w ok. 40% gruczolaków somatotropowych, natomiast nie występuje w gruczolakach tyreotropowych",
+        "Prowadzi do konstytutywnej aktywacji szlaku PI3K/AKT bez udziału cAMP i występuje najczęściej w gruczolakach laktotropowych oraz gonadotropowych",
+        "Powoduje utratę funkcji podjednostki α białka Gs, obniża stężenie cAMP i występuje w ok. 40% gruczolaków kortykotropowych oraz tyreotropowych",
+        "Utrwala związanie GDP z podjednostką Gsα, hamuje cyklazę adenylową i występuje w ok. 40% gruczolaków laktotropowych i somatotropowych",
+        "Prowadzi do nadmiernej hydrolizy GTP do GDP, blokuje proliferację komórek i jest charakterystyczne wyłącznie dla gruczolaków gonadotropowych"
+      ],
+      "correct": 0,
+      "explanation": "Mutacje genu GNAS zaburzają aktywność GTP-azy podjednostki Gsα, uniemożliwiając hydrolizę GTP do GDP i powodując stałą (konstytutywną) aktywację Gsα, ciągłą syntezę cAMP oraz proliferację i wydzielanie hormonów. Występują w ok. 40% gruczolaków somatotropowych oraz w mniejszej części kortykotropowych, a są nieobecne m.in. w gruczolakach tyreotropowych, laktotropowych i gonadotropowych, których hormony uwalniające nie działają przez szlak cAMP."
+    },
+    {
+      "id": "q_1796602184375_oior_1",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "W badaniu histopatologicznym wycinka z guza przedniego płata przysadki patomorfolog ocenia, czy zmiana stanowi gruczolaka, czy prawidłowy miąższ gruczołu. Które cechy w rutynowej ocenie mikroskopowej pozwalają odróżnić gruczolaka przysadki od prawidłowego miąższu przedniego płata?",
+      "imageData": null,
+      "options": [
+        "Monomorfizm komórkowy oraz brak wyraźnej siateczki retikulinowej",
+        "Obecność grubej włóknistej torebki z licznymi figurami mitotycznymi oraz komórki Hürthle’a",
+        "Polimorfizm wszystkich typów komórek z zachowaną gęstą siateczką retikulinową wokół każdego gniazda",
+        "Współwystępowanie komórek kwasochłonnych, zasadochłonnych i chromofobnych w każdym płacie guza",
+        "Dodatni odczyn PAS w cytoplazmie oraz obecność ciał piaszczakowatych w podścielisku"
+      ],
+      "correct": 0,
+      "explanation": "Gruczolak przysadki odróżnia się od prawidłowego miąższu przedniego płata przede wszystkim monomorfizmem komórkowym oraz brakiem wyraźnej siateczki retikulinowej (prawidłowy przedni płat ma zróżnicowane komórki oddzielone delikatną siateczką retikulinową). Jednocześnie samego stanu czynnościowego gruczolaka nie można wiarygodnie przewidzieć na podstawie rutynowego obrazu histologicznego."
+    },
+    {
+      "id": "q_1796602184375_sjv3_2",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 29-letniej kobiety z wtórnym brakiem miesiączki i mlekotokiem rezonans magnetyczny uwidocznił zmianę w okolicy nadsiodłowej o średnicy 1,4 cm, a stężenie prolaktyny w surowicy wynosi 110 µg/l. Które z poniższych stwierdzeń dotyczących diagnostyki różnicowej tego stanu jest najbardziej trafne?",
+      "imageData": null,
+      "options": [
+        "Umiarkowane podwyższenie prolaktyny poniżej 200 µg/l może wynikać z ucisku na lejek przysadki (stalk effect) znoszącego hamujący wpływ dopaminy",
+        "Stężenie prolaktyny poniżej 200 µg/l całkowicie wyklucza jakikolwiek rozrost w okolicy nadsiodłowej i potwierdza ciążę",
+        "Ucisk na lejek przysadki zwiększa uwalnianie dopaminy z podwzgórza, co hamuje wydzielanie prolaktyny przez prawidłowe komórki laktotropowe",
+        "Każdy gruczolak laktotropowy powodujący objawy kliniczne ma średnicę powyżej 1 cm i zawsze wywołuje mlekotok niezależnie od wieku",
+        "Niedoczynność tarczycy, niewydolność nerek oraz leki estrogenowe obniżają stężenie prolaktyny poprzez stymulację receptorów dopaminowych"
+      ],
+      "correct": 0,
+      "explanation": "Dopamina (PIF) z podwzgórza hamuje wydzielanie prolaktyny; każdy rozrost w okolicy nadsiodłowej może upośledzać ten hamujący wpływ (efekt lejka / stalk effect). Z tego powodu umiarkowany wzrost prolaktyny (<200 µg/l) u chorego z guzem przysadki nie musi oznaczać gruczolaka prolaktynowego. Inne przyczyny hiperprolaktynemii obejmują m.in. ciążę, wysokie dawki estrogenów, niewydolność nerek, niedoczynność tarczycy czy leki hamujące dopaminę."
+    },
+    {
+      "id": "q_1796602184375_ve99_3",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 46-letniego pacjenta z powiększeniem żuchwy, rozsunięciem zębów, szerokimi palcami dłoni oraz cukrzycą rozpoznano gruczolaka somatotropowego przysadki. Który mechanizm patofizjologiczny oraz test diagnostyczny najlepiej charakteryzują to schorzenie?",
+      "imageData": null,
+      "options": [
+        "Przewlekły nadmiar GH stymuluje wątrobową produkcję IGF1, wywołuje obwodową insulinooporność, a charakterystyczny jest brak zahamowania GH w OGTT",
+        "Nadmiar GH bezpośrednio blokuje wydzielanie IGF1 i glukagonu, wywołuje hipoglikemię na czczo, a rozpoznanie opiera się na teście hamowania deksametazonem",
+        "Rozwój zmian po zamknięciu nasad kości długich prowadzi do gigantyzmu, a w OGTT stężenie GH ulega gwałtownemu zahamowaniu poniżej normy",
+        "Insulinooporność w akromegalii wynika wyłącznie z autoimmunologicznego zapalenia wysp trzustki i pierwotnego niedoboru insuliny",
+        "Gruczolaki somatotropowe nigdy nie wykazują domieszki prolaktyny w badaniu immunohistochemicznym i zawsze są mikrogruczolakami"
+      ],
+      "correct": 0,
+      "explanation": "Przewlekły nadmiar GH pobudza wątrobę do wydzielania IGF1, co stymuluje wzrost tkanek oraz indukuje obwodową insulinooporność prowadzącą do cukrzycy. Po zamknięciu nasad kości długich rozwija się akromegalia (przed ich zamknięciem – gigantyzm). Czułym testem diagnostycznym jest brak zahamowania wydzielania GH w doustnym teście obciążenia glukozą (OGTT)."
+    },
+    {
+      "id": "q_1796602184375_dlsg_4",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U pacjentki po obustronnej adrenalektomii wykonanej z powodu hiperkortyzolemii po kilku latach pojawia się szybko powiększający się guz przysadki z ubytkami pola widzenia i silnym ciemnieniem skóry, bez cech hiperkortyzolemii. Jaki jest patomechanizm tego obrazu klinicznego i mikroskopowego?",
+      "imageData": null,
+      "options": [
+        "Zniesienie hamującego wpływu kortykosteroidów na wcześniejszy mikrogruczolak kortykotropowy (zespół Nelsona) z jednoczesną syntezą peptydów pochodnych POMC, w tym MSH",
+        "Aktywacja szlaku cAMP przez mutację GNAS w komórkach gonadotropowych prowadząca do ektopowej produkcji kortyzolu i MSH w przysadce",
+        "Niedokrwienna martwica przedniego płata przysadki po zabiegu chirurgicznym z wtórnym pobudzeniem komórek laktotropowych przez dopaminę",
+        "Rozwój nieczynnego hormonalnie makrogruczolaka typu null cell, który wydziela ACTH w ilościach hamujących nadnercza",
+        "Pierwotna niedoczynność kory nadnerczy typu Addisona wywołana mutacją genu AIRE z obecnością ciałek Spironolaktonowych w przysadce"
+      ],
+      "correct": 0,
+      "explanation": "Zespół Nelsona polega na rozwoju dużych, klinicznie agresywnych gruczolaków kortykotropowych po obustronnym usunięciu nadnerczy z powodu zespołu Cushinga – zwykle w wyniku zniesienia hamowania kortykosteroidami na istniejący wcześniej mikrogruczolak. Brak nadnerczy znosi hiperkortyzolemię, dominuje efekt masy, a przebarwienia skóry wiążą się ze wspólnym prekursorem POMC dla ACTH i MSH."
+    },
+    {
+      "id": "q_1796602184375_30pc_5",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 27-letniej położnicy po masywnym krwotoku poporodowym i wstrząsie hipowolemicznym rozwinęła się niemożność laktacji, wtórny brak miesiączki oraz osłabienie i niedoczynność tarczycy. Które wyjaśnienie morfologiczno-naczyniowe najlepiej tłumaczy przebieg tego powikłania?",
+      "imageData": null,
+      "options": [
+        "W ciąży przedni płat powiększa się wskutek rozrostu i przerostu komórek PRL bez adekwatnego wzrostu przepływu z niskociśnieniowego układu wrotnego, podczas gdy tylny płat ma bezpośrednie zaopatrzenie tętnicze",
+        "W ciąży tylny płat przysadki ulega martwicy z powodu ucisku naczyń wrotnych przez powiększoną szypułę, co powoduje trwałą moczówkę prostą bez niedoczynności przedniego płata",
+        "Klinicznie jawna niedoczynność przedniego płata przysadki rozwija się już po utracie ok. 25% jego miąższu wskutek zakrzepicy tętnic hypofizarnych",
+        "Zespół Sheehana wynika z autoimmunologicznego zapalenia komórek kortykotropowych z obecnością zmian hialinizacyjnych Crooke’a",
+        "Współistnienie niedoczynności przedniego i tylnego płata w okresie poporodowym niemal zawsze wskazuje na pierwotny gruczolak przysadki"
+      ],
+      "correct": 0,
+      "explanation": "W zespole Sheehana (martwica poporodowa przedniego płata przysadki) w ciąży dochodzi do powiększenia przedniego płata z powodu rozrostu i przerostu komórek prolaktynowych przy braku proporcjonalnego wzrostu dopływu krwi z niskociśnieniowego układu wrotnego, co czyni go wrażliwym na spadek ciśnienia. Tylny płat jest zaopatrywany bezpośrednio przez tętnice i rzadziej ulega martwicy; jawna niedoczynność przedniego płata wymaga utraty co najmniej 75% miąższu."
+    },
+    {
+      "id": "q_1796602184376_jqjm_6",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Porównując wrodzony niedobór hormonów tarczycy w okresie płodowym i wczesnym dzieciństwie z niedoczynnością tarczycy u dorosłych, które z poniższych stwierdzeń jest prawdziwe?",
+      "imageData": null,
+      "options": [
+        "Matczyne T3 i T4 przenikające przez łożysko są niezbędne dla mózgu płodu przed wykształceniem własnej tarczycy, a u dorosłych w obrzęku śluzakowatym gromadzą się GAG i kwas hialuronowy",
+        "Niedobór hormonów tarczycy w późnej ciąży powoduje nieodwracalne opóźnienie umysłowe, natomiast w obrzęku śluzakowatym dominuje zanik macierzy zewnątrzkomórkowej",
+        "Kretynizm endemiczny wynika wyłącznie z mutacji genu TPO, a obrzęk śluzakowaty wiąże się ze spadkiem stężenia cholesterolu LDL i przyspieszoną czynnością serca",
+        "W obrzęku śluzakowatym dochodzi do zwiększonej ekspresji ATP-azy wapniowej sarkolemmy, co powoduje tachykardię i wzmożoną potliwość",
+        "Wrodzony niedobór hormonów tarczycy w okresie noworodkowym nigdy nie powoduje przepukliny pępkowej ani powiększenia języka"
+      ],
+      "correct": 0,
+      "explanation": "Matczyne T3 i T4 przenikają przez łożysko i są kluczowe dla rozwoju mózgu płodu przed rozpoczęciem czynności własnej tarczycy płodu (niedobór przed tym okresem prowadzi do ciężkiego opóźnienia umysłowego w kretynizmie, a w późniejszej ciąży – gdy tarczyca płodu już działa – nie zaburza rozwoju mózgu). W obrzęku śluzakowatym u dorosłych gromadzą się glikozaminoglikany i kwas hialuronowy, występuje aterogenny profil lipidowy oraz spadek pojemności minutowej serca."
+    },
+    {
+      "id": "q_1796602184376_soq9_7",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 52-letniej kobiety z bezbolesnym powiększeniem tarczycy i podwyższonym stężeniem TSH w biopsji stwierdzono naciek limfocytarny z ośrodkami rozmnażania oraz pęcherzyki wyścielone komórkami Hürthle’a. Które stwierdzenie dotyczące tego schorzenia jest prawdziwe?",
+      "imageData": null,
+      "options": [
+        "W uszkodzeniu tyreocytów biorą udział limfocyty T CD8+, cytokiny (np. IFN-γ z limfocytów TH1 CD4+) oraz ADCC z udziałem przeciwciał anty-TPO i anty-Tg, a w przebiegu może wystąpić hashitoxicosis",
+        "Jest to najczęstsza przyczyna niedoczynności tarczycy w rejonach głębokiego niedoboru jodu i charakteryzuje się bolesnym wolem z naciekiem neutrofilowym",
+        "Uwolniony koloid pobudza reakcję ziarniniakową z komórkami olbrzymimi, a choroba zawsze ustępuje samoistnie w ciągu 6–8 tygodni",
+        "W przebiegu tej choroby nie występuje podwyższone ryzyko chłoniaka nieziarniczego z limfocytów B ani związek z polimorfizmami genu CTLA4",
+        "Komórki Hürthle’a powstają wskutek niedoboru mitochondriów i zawierają głównie złogi glikogenu i krople tłuszczu"
+      ],
+      "correct": 0,
+      "explanation": "W zapaleniu tarczycy Hashimoto (najczęstej przyczynie niedoczynności tarczycy przy wystarczającej podaży jodu) uszkodzenie komórek pęcherzykowych zachodzi przez cytotoksyczność limfocytów T CD8+, cytokiny (m.in. IFN-γ z limfocytów TH1 CD4+) oraz ADCC z udziałem przeciwciał przeciwko TPO i tyreoglobulinie. W początkowej fazie pękanie pęcherzyków może dać przejściową hashitoxicosis, a wśród powikłań wymienia się m.in. chłoniaka nieziarniczego B."
+    },
+    {
+      "id": "q_1796602184376_xxx5_8",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Która z poniższych par najlepiej odróżnia podostre ziarniniakowe zapalenie tarczycy (de Quervaina) od podostrego limfocytowego zapalenia tarczycy?",
+      "imageData": null,
+      "options": [
+        "W zapaleniu de Quervaina typowy jest ból szyi (np. przy połykaniu), często po infekcji wirusowej, i reakcja ziarniniakowa na koloid, a w limfocytowym – bezbolesne powiększenie i naciek limfocytarny z ośrodkami rozmnażania",
+        "Zapalenie de Quervaina jest bezbolesne i wywołane wyłącznie przeciwciałami TSI, natomiast podostre limfocytowe jest zawsze bolesne i prowadzi do trwałej zwapniałej martwicy",
+        "W zapaleniu de Quervaina powrót do eutyreozy następuje dopiero po kilku latach leczenia immunosupresyjnego, a w limfocytowym zawsze rozwija się zespół Plummera",
+        "Podostre limfocytowe zapalenie tarczycy występuje wyłącznie u mężczyzn po 65. r.ż., natomiast choroba de Quervaina jest związana z mutacją genu BRAF",
+        "W obu chorobach w badaniu histologicznym stwierdza się komórki Hürthle’a oraz obecność ciał piaszczakowatych"
+      ],
+      "correct": 0,
+      "explanation": "Podostre ziarniniakowe zapalenie tarczycy (de Quervaina) ma zwykle podłoże poinfekcyjne/wirusowe, daje ból szyi nasilający się przy przełykaniu, gorączkę, przejściową nadczynność tarczycy i reakcję ziarniniakową z komórkami olbrzymimi wokół uwolnionego koloidu, z powrotem do eutyreozy zwykle w ciągu 6–8 tygodni. Podostre limfocytowe (nieme/bezbolesne) zapalenie tarczycy przebiega bez bólu, częściej ma tło autoimmunologiczne (w tym poporodowe) i wykazuje naciek limfocytarny z ośrodkami rozmnażania."
+    },
+    {
+      "id": "q_1796602184376_5gbt_9",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 31-letniej kobiety z rozlanym powiększeniem tarczycy, wytrzeszczem gałek ocznych i pogrubieniem skóry w okolicy przedgoleniowej rozpoznano chorobę Gravesa. Który mechanizm wyjaśnia patogenezę zmian w oczodołach oraz zmienność czynności tarczycy u części chorych?",
+      "imageData": null,
+      "options": [
+        "Naciekanie pozagałkowe przez limfocyty T, gromadzenie hydrofilnych glikozaminoglikanów i adipocytów oraz współistnienie przeciwciał pobudzających (TSI) i hamujących wiązanie TSH",
+        "Wytwarzanie autoprzeciwciał bezpośrednio przeciwko cząsteczce TSH w krążeniu oraz pierwotny niedobór jodu w diecie prowadzący do braku syntezy cAMP",
+        "Naciekanie przestrzeni pozagałkowej przez granulocyty obojętnochłonne oraz obecność brodawek z rdzeniem włóknisto-naczyniowym i ciałami piaszczakowatymi",
+        "Związanie przeciwciał IgE z receptorami TSH na fibroblastach oczodołu oraz mutacja genu RET w linii zarodkowej",
+        "Zanik mięśni okoruchowych w wyniku niedokrwienia wywołanego przez przeciwciała anty-TPO"
+      ],
+      "correct": 0,
+      "explanation": "W chorobie Gravesa-Basedowa oftalmopatia naciekająca wynika z procesu autoimmunologicznego zależnego od limfocytów T, obrzęku i zmian mięśni okoruchowych, odkładania hydrofilnych glikozaminoglikanów (kwas hialuronowy, siarczan chondroityny) oraz przyrostu tkanki tłuszczowej. Współwystępowanie przeciwciał pobudzających (TSI) oraz hamujących wiązanie TSH tłumaczy zmienne wahania czynności gruczołu."
+    },
+    {
+      "id": "q_1796602184376_h965_10",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Które z poniższych stwierdzeń najlepiej opisuje wole rozlane, wole wieloguzkowe oraz gruczolaki tarczycy?",
+      "imageData": null,
+      "options": [
+        "Wole wieloguzkowe powstaje z nawracającej hiperplazji i inwolucji bez wyraźnej torebki, a gruczolaki toksyczne często mają mutacje gain-of-function w genie TSHR lub GNAS i są guzkami ciepłymi/gorącymi",
+        "Każdy guzek w wolu wieloguzkowym jest otoczony grubą torebką i w ponad 50% przypadków ulega transformacji w raka anaplastycznego",
+        "Gruczolaki nieczynne hormonalnie są zawsze guzkami gorącymi, a atopia endokrynna w gruczolaku tarczycy jednoznacznie świadczy o złośliwości",
+        "Wole endemiczne rozpoznaje się, gdy wole występuje u mniej niż 2% populacji regionu, a spożycie warzyw krzyżowych zawsze wywołuje chorobę Gravesa",
+        "Wole wieloguzkowe z autonomicznymi guzkami (zespół Plummera) zawsze przebiega z ciężką oftalmopatią naciekającą i obrzękiem przedgoleniowym"
+      ],
+      "correct": 0,
+      "explanation": "Długotrwałe wole rozlane przekształca się w wieloguzkowe przez powtarzające się epizody hiperplazji i inwolucji; hiperplastyczne guzki nie mają wyraźnej torebki, a ryzyko złośliwości jest niskie (<5%). Gruczolaki toksyczne wykazują w ponad połowie przypadków somatyczne mutacje aktywujące w genie TSHR (rzadziej GNAS), dają obraz guzków ciepłych lub gorących i nie wywołują oftalmopatii typowej dla choroby Gravesa."
+    },
+    {
+      "id": "q_1796602184376_ergr_11",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Porównując raki tarczycy wywodzące się z nabłonka pęcherzykowego, który zestaw cech molekularnych, morfologicznych i klinicznych jest prawdziwy?",
+      "imageData": null,
+      "options": [
+        "Rak brodawkowaty ma 'jądra kryształowe', bruzdy i pseudowtręty, częste rearanżacje RET/NTRK1 lub mutacje BRAF (wykluczające się wzajemnie), a rak pęcherzykowy wykazuje fuzję PAX8:PPARG lub mutacje RAS/PI3K/PTEN i rozsiewa się głównie drogą krwi",
+        "Rak brodawkowaty i pęcherzykowy zawsze współistnieją z mutacją BRAF i RET/PTC w tym samym guzie i dają przerzuty głównie drogą krwi do kości w postaci guzów brunatnych",
+        "Rak pęcherzykowy rozpoznaje się na podstawie samych cech cytologicznych jądra bez oceny torebki i naczyń, a śmiertelność 10-letnia w postaci minimalnie inwazyjnej przekracza 50%",
+        "Rak anaplastyczny powstaje wyłącznie de novo u osób poniżej 30. r.ż., a jego główną mutacją kierowcową jest fuzja PAX8:PPARG bez udziału TP53",
+        "Ciała piaszczakowate są typowe dla raka rdzeniastego i pęcherzykowego, natomiast w raku brodawkowatym nigdy nie występują"
+      ],
+      "correct": 0,
+      "explanation": "W raku brodawkowatym dominuje aktywacja szlaku kinazy MAP (wzajemnie wykluczające się rearanżacje RET/NTRK1 lub mutacje BRAF), a rozpoznanie opiera się na cechach jądrowych (jądra kryształowe / „oczy sierotki Ani”, bruzdy, pseudowtręty); przerzuty idą głównie limfą do węzłów szyjnych. Rak pęcherzykowy często wykazuje mutacje RAS/PI3K/PTEN lub fuzję PAX8:PPARG, wymaga oceny naciekania torebki/naczyń i szerzy się głównie drogą krwi (m.in. do płuc, kości, wątroby). Rak anaplastyczny często wiąże się z mutacjami TP53 i ma skrajnie złe rokowanie."
+    },
+    {
+      "id": "q_1796602184376_uatj_12",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U 58-letniego pacjenta z guzem tarczycy wykryto podwyższone stężenie kalcytoniny we krwi, a w badaniu histologicznym guza stwierdzono gniazda i beleczki komórek wielobocznych i wrzecionowatych oraz złogi amyloidu w zrębie. Które stwierdzenie dotyczące tego nowotworu jest prawdziwe?",
+      "imageData": null,
+      "options": [
+        "Guz wywodzi się z przypęcherzykowych komórek C, amyloid w zrębie powstaje ze zmienionych cząsteczek kalcytoniny, a u nosicieli mutacji RET w MEN-2 zaleca się profilaktyczną tyreoidektomię",
+        "Guz wywodzi się z komórek pęcherzykowych, złogi amyloidu pochodzą z łańcuchów lekkich immunoglobulin, a postaci rodzinne występują wyłącznie w MEN-1",
+        "W postaciach rodzinnych raka rdzeniastego w otaczającym miąższu nie obserwuje się hiperplazji komórek C, a nowotwór nie może wydzielać VIP",
+        "Rak rdzeniasty stanowi ponad 85% raków tarczycy i jest w 100% związany z mutacją genu MEN1",
+        "W badaniu immunohistochemicznym kalcytonina jest obecna wyłącznie w cytoplazmie komórek, ale nie w złogach amyloidu zrębu"
+      ],
+      "correct": 0,
+      "explanation": "Rak rdzeniasty tarczycy (ok. 5% raków tarczycy) pochodzi z komórek C, wydziela kalcytoninę (oraz m.in. VIP mogący powodować biegunkę), a jego amyloid w zrębie tworzy się ze zmienionej kalcytoniny (kalcytonina wykazuje dodatni odczyn IHC zarówno w komórkach, jak i w amyloidzie). W postaciach rodzinnych (np. MEN-2A, MEN-2B) typowa jest wieloogniskowa hiperplazja komórek C, a nosicielom mutacji RET zaleca się profilaktyczną tyreoidektomię."
+    },
+    {
+      "id": "q_1796602184376_t3jn_13",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "U pacjentki z pierwotną nadczynnością przytarczyc wywołaną pojedynczym gruczolakiem (3,2 g) stwierdza się hiperkalcemię, ból kości i kamicę nerkową. Które z poniższych stwierdzeń dotyczących patogenezy, morfologii i powikłań tego stanu jest prawdziwe?",
+      "imageData": null,
+      "options": [
+        "W części gruczolaków występuje rearanżacja CCND1 (przeniesienie na 11q w sąsiedztwo regulatorów PTH na 11p) lub mutacje MEN1, a ciężkie zmiany kostne obejmują osteitis fibrosa cystica i guzy brunatne",
+        "Pojedynczy gruczolak przytarczyc prowadzi do hiperplazji wszystkich pozostałych przytarczyc, a rozpoznanie raka przytarczyc ustala się na podstawie samej atypii jąder komórkowych",
+        "Guzy brunatne w kościach powstają wskutek pierwotnego nowotworu osteoblastów i zawierają wyłącznie złogi krwinek czerwonych bez komórek olbrzymich",
+        "Wtórna nadczynność przytarczyc w przewlekłej niewydolności nerek wynika z nadmiaru aktywnej witaminy D i hipofosfatemii, a jej powikłaniem jest zespół Sheehana",
+        "W przeciwieństwie do raka przytarczyc, gruczolak przytarczyc nigdy nie wykazuje dziwacznych pleomorficznych jąder (atypii endokrynnej)"
+      ],
+      "correct": 0,
+      "explanation": "W nowotworach przytarczyc obserwuje się m.in. rearanżacje genu CCND1 (11q przeniesiony w pobliże regulatorów PTH na 11p, zwiększające ekspresję cykliny D1) oraz mutacje MEN1 (20–30% przypadków sporadycznych). Skutki hiperkalcemii obejmują m.in. osteitis fibrosa cystica z guzami brunatnymi, kamicę/wapnicę nerek i zwapnienia przerzutowe. We wtórnej nadczynności przytarczyc w niewydolności nerek kluczowa jest hiperfosfatemia i niedobór aktywnej witaminy D (brak α1-hydroksylazy) prowadzące do hipokalcemii, a w skrajnych przypadkach może rozwinąć się kalcyfilaksja lub autonomiczna nadczynność trzeciorzędowa."
+    },
+    {
+      "id": "q_1796602184376_5wpy_14",
+      "subject": "Patologia (Robbins)",
+      "chapter": "Układ dokrewny",
+      "question": "Który zestaw kryteriów diagnostycznych oraz mechanizmów patofizjologicznych dotyczących cukrzycy i jej powikłań odpowiada przedstawionym notatkom?",
+      "imageData": null,
+      "options": [
+        "Rozpoznanie cukrzycy obejmuje m.in. glikemię na czczo ≥126 mg/dl, OGTT w 2. godz. ≥200 mg/dl lub HbA1C ≥6,5%, a w patogenezie powikłań biorą udział AGE/RAGE, aktywacja PKC oraz szlak poliolu zużywający NADPH i obniżający zredukowany glutation (GSH)",
+        "Stan przedcukrzycowy rozpoznaje się przy HbA1C 5,7–6,4% lub glikemii na czczo 100–125 mg/dl, a w cukrzycy typu 1 objawy kliniczne pojawiają się po zniszczeniu ok. 25% masy komórek β z udziałem przeciwciał przeciwko RAGE",
+        "W cukrzycy typu 2 zgodność u bliźniąt jednojajowych jest niższa niż w typie 1 i silnie wiąże się z allelami HLA-DR3/DR4 oraz zapaleniem wysp (insulitis) z naciekiem neutrofilowym",
+        "W cukrzycowej kwasicy ketonowej (DKA) nadmiar insuliny hamuje lipazę hormonozależną, co zapobiega powstawaniu ciał ketonowych, a w nefropatii cukrzycowej szkliste stwardnienie dotyczy wyłącznie tętniczek doprowadzających",
+        "W retinopatii cukrzycowej proliferacyjnej neowaskularyzacja jest hamowana przez nadekspresję VEGF, a guzkowe stwardnienie Kimmelstiela-Wilsona występuje u ponad 80% chorych po 2 latach choroby"
+      ],
+      "correct": 0,
+      "explanation": "Kryteria rozpoznania cukrzycy obejmują m.in. glikemię na czczo ≥126 mg/dl, glikemię przygodną ≥200 mg/dl z klasycznymi objawami, 2. godz. OGTT ≥200 mg/dl lub HbA1C ≥6,5% (stan przedcukrzycowy: na czczo 100–125 mg/dl, 2. godz. OGTT 140–199 mg/dl, HbA1C 5,7–6,4%). Przewlekłe powikłania wiążą się m.in. z AGE/RAGE (m.in. TGF-β, VEGF, sieciowanie białek, wychwyt LDL i albumin), aktywacją PKC (DAG, Ca2+, VEGF, TGF-β) oraz szlakiem poliolu (reduktaza aldozowa zamienia glukozę w sorbitol zużywając NADPH, co ogranicza regenerację GSH przez reduktazę glutationową). W DKA brak insuliny aktywuje lipazę hormonozależną i ketogenezę, a w nerkach szkliste stwardnienie obejmuje zarówno tętniczki doprowadzające, jak i odprowadzające."
+    }
+  ],
+  "diagrams": []
+}

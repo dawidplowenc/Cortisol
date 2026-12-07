@@ -343,7 +343,7 @@ function initDnaHelix() {
             }
         }
 
-        rotation += 0.002;
+        rotation += 0.004;
         shimmerPhase += 0.010;
         requestAnimationFrame(draw);
     }
@@ -370,17 +370,17 @@ function loadLocalData() {
         const rawD = localStorage.getItem(STORAGE_KEYS.DIAGRAMS);
         const rawP = localStorage.getItem(STORAGE_KEYS.PROGRESS);
 
-        const parsedQ = rawQ ? JSON.parse(rawQ) : null;
-        const parsedD = rawD ? JSON.parse(rawD) : null;
+        const parsedQ = rawQ !== null ? JSON.parse(rawQ) : null;
+        const parsedD = rawD !== null ? JSON.parse(rawD) : null;
 
-        if (Array.isArray(parsedQ) && parsedQ.length > 0) {
+        if (Array.isArray(parsedQ)) {
             questions = parsedQ;
         } else {
             questions = [...DEFAULT_QUESTIONS];
             saveQuestions();
         }
 
-        if (Array.isArray(parsedD) && parsedD.length > 0) {
+        if (Array.isArray(parsedD)) {
             diagrams = parsedD;
         } else {
             diagrams = createDemoDiagram();
@@ -773,7 +773,7 @@ function closeLightbox() {
 }
 
 // =========================================================================
-// 6. NAWIGACJA I WIDOKI
+// 6. NAWIGACJA, WIDOKI I USUWANIE PRZEDMIOTÓW / DZIAŁÓW / SCHEMATÓW
 // =========================================================================
 function navigateEncoded(view, encodedSub = null, encodedCh = null) {
     const sub = encodedSub !== null ? decodeURIComponent(encodedSub) : null;
@@ -789,6 +789,88 @@ function navigateTo(view, subject = null, chapter = null) {
     else if (view === "chapters") { state.selectedChapter = null; }
     window.scrollTo({ top: 0, behavior: "smooth" });
     render();
+}
+
+function deleteSubject(encodedSub) {
+    const sub = decodeURIComponent(encodedSub);
+    const qCount = questions.filter(q => q.subject === sub).length;
+    const dCount = diagrams.filter(d => d.subject === sub).length;
+
+    openConfirmModal(
+        `Usunąć przedmiot „${sub}”?`,
+        `Spowoduje to trwałe usunięcie całego przedmiotu z lokalnej bazy (${qCount} pytań oraz ${dCount} schematów IO).`,
+        () => {
+            const removedIds = new Set(questions.filter(q => q.subject === sub).map(q => q.id));
+            removedIds.forEach(id => delete progress[id]);
+            questions = questions.filter(q => q.subject !== sub);
+            diagrams = diagrams.filter(d => d.subject !== sub);
+            saveQuestions();
+            saveDiagrams();
+            saveProgress();
+            render();
+            showToast(`Usunięto przedmiot: ${sub}`, "info");
+        }
+    );
+}
+
+function deleteChapter(encodedSub, encodedCh) {
+    const sub = decodeURIComponent(encodedSub);
+    const ch = decodeURIComponent(encodedCh);
+    const qCount = questions.filter(q => q.subject === sub && q.chapter === ch).length;
+    const dCount = diagrams.filter(d => d.subject === sub && d.chapter === ch).length;
+
+    openConfirmModal(
+        `Usunąć dział „${ch}”?`,
+        `Spowoduje to trwałe usunięcie tego działu z przedmiotu ${sub} (${qCount} pytań oraz ${dCount} schematów IO).`,
+        () => {
+            const removedIds = new Set(questions.filter(q => q.subject === sub && q.chapter === ch).map(q => q.id));
+            removedIds.forEach(id => delete progress[id]);
+            questions = questions.filter(q => !(q.subject === sub && q.chapter === ch));
+            diagrams = diagrams.filter(d => !(d.subject === sub && d.chapter === ch));
+            saveQuestions();
+            saveDiagrams();
+            saveProgress();
+
+            const hasMoreInSub = questions.some(q => q.subject === sub) || diagrams.some(d => d.subject === sub);
+            if (!hasMoreInSub) {
+                navigateTo("subjects");
+            } else {
+                render();
+            }
+            showToast(`Usunięto dział: ${ch}`, "info");
+        }
+    );
+}
+
+function deleteDiagram(encodedDiagId) {
+    const diagId = decodeURIComponent(encodedDiagId);
+    const diag = diagrams.find(d => d.id === diagId);
+    if (!diag) return;
+
+    openConfirmModal(
+        `Usunąć schemat „${diag.title}”?`,
+        "Schemat Image Occlusion zostanie usunięty z lokalnej bazy.",
+        () => {
+            const sub = diag.subject;
+            const ch = diag.chapter;
+            diagrams = diagrams.filter(d => d.id !== diagId);
+            saveDiagrams();
+
+            const hasMoreInChapter = questions.some(q => q.subject === sub && q.chapter === ch) ||
+                                     diagrams.some(d => d.subject === sub && d.chapter === ch);
+            const hasMoreInSub = questions.some(q => q.subject === sub) ||
+                                 diagrams.some(d => d.subject === sub);
+
+            if (!hasMoreInSub) {
+                navigateTo("subjects");
+            } else if (!hasMoreInChapter) {
+                navigateTo("chapters", sub);
+            } else {
+                render();
+            }
+            showToast("Usunięto schemat IO.", "info");
+        }
+    );
 }
 
 function render() {
@@ -854,21 +936,28 @@ function renderSubjectsView() {
             ${list.length === 0 ? `
                 <div class="hud-panel rounded-2xl p-10 text-center max-w-lg mx-auto space-y-3">
                     <p class="font-display text-lg font-bold">Brak materiałów w bazie</p>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Dodaj pytania z Gemini lub przywróć zestaw startowy.</p>
-                    <button onclick="confirmRestoreDefault()" class="hud-btn-cyan px-4 py-2 rounded-xl text-xs font-bold">Załaduj zestaw startowy</button>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Kliknij „Dodaj materiały” na górnym pasku, aby utworzyć pierwszy przedmiot.</p>
+                    <div class="flex justify-center gap-2 pt-1">
+                        <button onclick="openCreatorHub('json')" class="hud-btn-amber px-4 py-2 rounded-xl text-xs font-bold">+ Dodaj materiały</button>
+                        <button onclick="confirmRestoreDefault()" class="hud-btn-ghost px-4 py-2 rounded-xl text-xs font-semibold">Zestaw startowy</button>
+                    </div>
                 </div>
             ` : `
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     ${list.map(sub => {
                         const pct = sub.qCount > 0 ? Math.round((sub.mastered / sub.qCount) * 100) : 0;
+                        const encodedSub = encodeURIComponent(sub.name);
                         return `
-                            <div onclick="navigateEncoded('chapters', '${encodeURIComponent(sub.name)}')" class="hud-panel hud-hover hud-corners group rounded-2xl p-6 cursor-pointer flex flex-col justify-between">
+                            <div onclick="navigateEncoded('chapters', '${encodedSub}')" class="hud-panel hud-hover hud-corners group rounded-2xl p-6 cursor-pointer flex flex-col justify-between">
                                 <div>
-                                    <div class="flex items-center justify-between text-xs">
+                                    <div class="flex items-center justify-between gap-2 text-xs">
                                         <span class="hud-badge-cyan px-2.5 py-1 rounded-lg font-semibold">
                                             ${sub.chapters.size} ${pluralize(sub.chapters.size, 'dział', 'działy', 'działów')}
                                         </span>
-                                        <span class="text-slate-400 group-hover:text-amber-400 font-semibold transition">Otwórz →</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-slate-400 group-hover:text-amber-400 font-semibold transition">Otwórz →</span>
+                                            <button type="button" onclick="event.stopPropagation(); deleteSubject('${encodedSub}')" title="Usuń cały przedmiot" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 text-rose-400 border border-rose-500/25 flex items-center justify-center transition">✕</button>
+                                        </div>
                                     </div>
                                     <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-3.5 group-hover:text-sky-400 transition">
                                         ${escapeHtml(sub.name)}
@@ -899,6 +988,7 @@ function renderSubjectsView() {
 
 function renderChaptersView() {
     const sub = state.selectedSubject;
+    const encodedSub = encodeURIComponent(sub);
     const chaptersMap = {};
     questions.filter(q => q.subject === sub).forEach(q => {
         if (!chaptersMap[q.chapter]) chaptersMap[q.chapter] = { name: q.chapter, qCount: 0, dCount: 0, mastered: 0, wrong: 0, flagged: 0 };
@@ -922,20 +1012,29 @@ function renderChaptersView() {
                 <span class="font-bold text-slate-900 dark:text-sky-300">${escapeHtml(sub)}</span>
             </div>
 
-            <div class="hud-panel hud-corners rounded-2xl p-5 sm:p-6">
-                <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">${escapeHtml(sub)}</h2>
-                <p class="text-sm text-slate-500 dark:text-sky-200/65 mt-0.5">Wybierz dział, aby uruchomić test A–E, powtórkę błędnych lub schematy Image Occlusion</p>
+            <div class="hud-panel hud-corners rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">${escapeHtml(sub)}</h2>
+                    <p class="text-sm text-slate-500 dark:text-sky-200/65 mt-0.5">Wybierz dział, aby uruchomić test A–E, powtórkę błędnych lub schematy Image Occlusion</p>
+                </div>
+                <button type="button" onclick="deleteSubject('${encodedSub}')" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold transition self-start sm:self-auto">
+                    Usuń przedmiot
+                </button>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 ${Object.values(chaptersMap).map(ch => {
                     const pct = ch.qCount > 0 ? Math.round((ch.mastered / ch.qCount) * 100) : 0;
+                    const encodedCh = encodeURIComponent(ch.name);
                     return `
-                        <div onclick="navigateEncoded('chapter_hub', '${encodeURIComponent(sub)}', '${encodeURIComponent(ch.name)}')" class="hud-panel hud-hover hud-corners group rounded-2xl p-5 sm:p-6 cursor-pointer flex flex-col justify-between gap-4">
+                        <div onclick="navigateEncoded('chapter_hub', '${encodedSub}', '${encodedCh}')" class="hud-panel hud-hover hud-corners group rounded-2xl p-5 sm:p-6 cursor-pointer flex flex-col justify-between gap-4">
                             <div>
                                 <div class="flex items-start justify-between gap-3">
                                     <h3 class="font-display text-lg font-bold group-hover:text-sky-400 transition">${escapeHtml(ch.name)}</h3>
-                                    <span class="text-xs font-semibold text-slate-400 group-hover:text-amber-400 shrink-0 transition">Otwórz →</span>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span class="text-xs font-semibold text-slate-400 group-hover:text-amber-400 transition">Otwórz →</span>
+                                        <button type="button" onclick="event.stopPropagation(); deleteChapter('${encodedSub}', '${encodedCh}')" title="Usuń dział" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 text-rose-400 border border-rose-500/25 flex items-center justify-center text-xs transition">✕</button>
+                                    </div>
                                 </div>
                                 <div class="flex flex-wrap gap-2 mt-3 text-xs">
                                     <span class="hud-subpanel px-2.5 py-1 rounded-lg font-medium">${ch.qCount} ${pluralize(ch.qCount, 'pytanie', 'pytania', 'pytań')}</span>
@@ -1072,11 +1171,36 @@ function renderChapterHubView() {
                         <span class="hud-badge-cyan text-xs font-semibold px-2.5 py-1 rounded-lg">Active Recall + Edycja zdjęć</span>
                     </div>
                     <div>
-                        <h3 class="font-display text-lg font-bold">Przegląd bazy (Scroll)</h3>
+                        <h3 class="font-display text-lg font-bold">Przegląd bazy</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Wszystkie pytania jedno pod drugim z możliwością ukrywania odpowiedzi oraz szybkiego dopinania obrazków (Ctrl+V).</p>
                     </div>
                 </button>
             </div>
+
+            ${chD.length > 0 ? `
+                <div class="hud-panel rounded-2xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Schematy Image Occlusion w tym dziale (${chD.length})</h3>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Zarządzaj rycinami</span>
+                    </div>
+                    <div class="divide-y divide-slate-200/70 dark:divide-sky-500/15">
+                        ${chD.map(diag => `
+                            <div class="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img src="${diag.imageData}" alt="" class="w-12 h-9 rounded-lg object-cover border border-sky-500/30 shrink-0 bg-slate-950">
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(diag.title)}</p>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">${diag.rects.length} ${pluralize(diag.rects.length, 'zasłona', 'zasłony', 'zasłon')}</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="deleteDiagram('${encodeURIComponent(diag.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 text-rose-400 border border-rose-500/25 text-xs font-bold shrink-0 transition">
+                                    Usuń schemat
+                                </button>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            ` : ""}
         </div>
     `;
 }
@@ -1398,8 +1522,10 @@ function renderBrowseView() {
 
 function deleteQuestion(qId) {
     openConfirmModal("Usunąć to pytanie?", "Operacja usunie pytanie z lokalnej bazy.", () => {
+        delete progress[qId];
         questions = questions.filter(q => q.id !== qId);
         saveQuestions();
+        saveProgress();
         render();
         showToast("Usunięto pytanie.", "info");
     });
